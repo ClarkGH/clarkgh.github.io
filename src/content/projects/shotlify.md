@@ -12,16 +12,14 @@ beforeCaption: "Before: the 2023 version."
 order: 5
 ---
 
-Drop in one or more videos, pause on the moment you want, and capture it as a still. Your own photos can go in alongside the captures, and the set becomes a slideshow with music and transitions. Think wedding videos, without paying someone to cut one together.
+Drop in one or more videos, pause on the moment you want, and capture it as a still. Your own photos can go in alongside the captures, and the set will become a slideshow with transitions, with music coming back soon. Think wedding videos, without paying someone to cut one together.
 
 Try it at [slideshow-sigma.vercel.app](https://slideshow-sigma.vercel.app/).
 
-## What's live
-
-- **Capture any moment** from your videos, or add your own photos.
-- **Put the frames in order** by dragging them, or with arrow buttons if dragging isn't an option.
-- **Works with a keyboard and a screen reader,** and on phone-sized screens.
-- **Nothing is stored.** Your videos and frames stay in your browser.
+- Capture any moment from your videos, or add your own photos.
+- Put the frames in order by dragging them, or with arrow buttons if dragging isn't an option.
+- Works with a keyboard and a screen reader, and on phone-sized screens.
+- Nothing is stored. Your videos and frames stay in your browser.
 
 ## Status
 
