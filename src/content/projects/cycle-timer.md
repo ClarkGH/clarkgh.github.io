@@ -3,7 +3,7 @@ title: Cycle Timer
 summary: A timer with visual cycles that deplete as time does. It's a WCAG 2.2 AA-compliant HTML web component, and it keeps track of time in a background tab.
 repo: https://github.com/ClarkGH/cycle-timer
 stack: [TypeScript, Web Components, Web Audio, Vite, Vitest, Playwright, axe]
-status: active
+status: done
 image: ../../assets/projects/cycle-timer.png
 imageAlt: "The timer running at 1 hour, 4 minutes and 42 seconds: a blue seconds ring about two-thirds full around a white ring that's nearly full, with Reset, Pause and Sound buttons above four buttons that add or remove an hour or a minute."
 beforeImage: ../../assets/projects/cycle-timer-2015.png
@@ -22,7 +22,7 @@ A countdown timer paying homage to Tron's light cycles. The above example is set
 
 ## Status
 
-Active. It works here, the automated checks pass in Chrome, Firefox and Safari's engine, and it passed a run-through with a real screen reader (Orca).
+Done. It works here, the automated checks pass in Chrome, Firefox and Safari's engine, and it passed a run-through with a real screen reader (Orca).
 
 ## What changed
 
