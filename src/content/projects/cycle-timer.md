@@ -1,6 +1,6 @@
 ---
 title: Cycle Timer
-summary: A countdown timer you can try right here, rebuilt from one of my first side projects. A web component that works by keyboard and screen reader, and keeps time in a background tab.
+summary: A timer with visual cycles that deplete as time does. It's a WCAG 2.2 AA-compliant HTML web component, and it keeps track of time in a background tab.
 repo: https://github.com/ClarkGH/cycle-timer
 stack: [TypeScript, Web Components, Web Audio, Vite, Vitest, Playwright, axe]
 status: active
@@ -13,7 +13,7 @@ order: 7
 demo: cycle-timer
 ---
 
-A countdown timer, and an homage to Tron's light cycles. The one above is real, so go ahead and start it. It's set to a minute and five seconds, so you can see the last minute fold down to just the seconds.
+A countdown timer paying homage to Tron's light cycles. The above example is set to 1:05 on purpose to show the minutes scale to the remaining seconds.
 
 - Add or remove a minute or an hour at a time, up to almost 24 hours.
 - Works with only a keyboard, and with a screen reader, which hears the time in words and gets one announcement when it's done.
@@ -22,13 +22,13 @@ A countdown timer, and an homage to Tron's light cycles. The one above is real, 
 
 ## Status
 
-Active. It works here, and the automated checks pass in Chrome, Firefox and Safari's engine. A pass with a real screen reader (Orca) is next.
+Active. It works here, the automated checks pass in Chrome, Firefox and Safari's engine, and it passed a run-through with a real screen reader (Orca).
 
 ## What changed
 
-The 2015 version was my first try at a timer: an Express server, jQuery and canvas rings. It only worked with a mouse, its buttons were drawn shapes with no names, and it ran slow in a background tab. Reset went to 29:59 and drew a power symbol, and the most you could set was an hour.
+Keeping the 2015 version as a benchmark shows growth. It was a pre-ES2015 timer: built on an Express server, using jQuery and canvas rings. It only worked with a mouse, its buttons were drawn shapes with no names, and it ran slow in a background tab. Reset went to 29:59 and drew a power symbol, and the most you could set was an hour.
 
-The rebuild keeps the look and starts over underneath: one web component with no dependencies, hours, and the same checks the date picker gets.
+The rebuild keeps the original look and feel, but rebuilds the foundation: one web component with no dependencies, hours, and the same checks the date picker gets. No more jQuery.
 
 ## Technical details
 
