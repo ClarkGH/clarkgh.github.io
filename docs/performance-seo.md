@@ -85,7 +85,7 @@ There are three fallback families, so every common platform has one:
 
 **Re-measure** when the hero copy, the body size, or the font changes. In Chrome, render a long line of the real copy at the real size and weight, once in Piazzolla and once in each fallback (`white-space: nowrap`), and divide the widths: that's `size-adjust`. Then compare the hero's element boxes at the widths above with the fonts blocked and not blocked, and nudge the light values until they match.
 
-**What's left.** On a phone with a high pixel density, text widths round slightly differently, and a line of body text near its break point can still wrap one word differently. Lighthouse's mobile emulation (1.75× pixels) still measured CLS 0.16 from one line of `.proof`, down from 0.26. Layouts match exactly at 1× pixels.
+**What's left.** On a phone with a high pixel density, text widths round slightly differently, and a line of body text near its break point can still wrap one word differently. Lighthouse's mobile emulation (1.75× pixels) once measured CLS 0.16 from one line of `.proof`. Since the 2026-11-28 copy pass the home page measures 0. The one shift left is on the SpringVue page (0.015): its summary rewraps when Piazzolla arrives and nudges the screenshot. That's far under the 0.1 "good" line, and it's the price of `font-display: swap`. Layouts match exactly at 1× pixels.
 
 ## CSS
 
@@ -209,19 +209,25 @@ Lighthouse needs Chrome. Either:
 
 ### Last run
 
-2026-11-12, mobile preset, against the local preview. The home page was rerun on 2026-11-13 after the CSP and font changes.
+2026-11-28, mobile preset, against the local preview, after the copy pass. Every page was run.
 
-| Page | Performance | Accessibility | Best Practices | SEO | Agentic Browsing |
-| --- | --- | --- | --- | --- | --- |
-| `/` (2026-11-13) | 99 | 100 | 100 | 100 | 100 |
-| `/projects/smackhem/` (2026-11-12) | 100 | 100 | 100 | 92 | – |
+| Page | Performance | Accessibility | Best Practices | SEO | Agentic Browsing | CLS | LCP |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `/` | 100 | 100 | 100 | 100 | 100 | 0 | 0.6 s |
+| `/projects/date-picker/` | 100 | 100 | 100 | 100 | 100 | 0 | 1.4 s |
+| `/projects/smackhem/` | 99 | 100 | 100 | 100 | 100 | 0 | 1.5 s |
+| `/projects/vector-rag-nuxt/` | 100 | 100 | 100 | 100 | 100 | 0 | 1.5 s |
+| `/projects/springvue/` | 100 | 100 | 100 | 100 | 100 | 0.015 | 1.4 s |
+| `/projects/shotlify/` | 100 | 100 | 100 | 100 | 100 | 0 | 1.6 s |
+| `/projects/images-to-slideshow/` | 100 | 100 | 100 | 100 | 100 | 0 | 1.5 s |
 
 Agentic Browsing counts a missing `/llms.txt` or ARD manifest as "not applicable" once Lighthouse can fetch them. The site now has an `/llms.txt` anyway ([why](#llmstxt)).
 
-CLS is 0 and LCP is 0.6–1.6 s on both. Two things to know when reading the numbers:
+Blocking time was 0–102 ms on every page. Things to know when reading the numbers:
 
-- **SEO 92 came from the CSP.** Lighthouse's `robots-txt` audit fetches `/robots.txt` from inside the page, and `connect-src 'none'` blocked it. On 2026-11-13 it became `connect-src 'self'` ([why](security.md#the-directives)), which lets the audit run.
-- **Home page blocking time (100–240 ms) is the wireframe's WebGL setup**: a couple of 100–150 ms tasks at startup. The headless shell draws WebGL in software, under a 4× CPU slowdown, so this overstates a phone with a GPU. The idle spin isn't the cause: with reduced motion forced on (no loop), blocking time was the same or higher. Its main-thread work comes in small frames that don't block.
+- **The SpringVue shift** is the font swap, see "What's left" under [Fallback fonts](#fallback-fonts).
+- **An earlier SEO 92 came from the CSP.** Lighthouse's `robots-txt` audit fetches `/robots.txt` from inside the page, and `connect-src 'none'` blocked it. On 2026-11-13 it became `connect-src 'self'` ([why](security.md#the-directives)), which lets the audit run.
+- **Home page blocking time (0 today, 100–240 ms on 2026-11-12) is the wireframe's WebGL setup**: a couple of 100–150 ms tasks at startup. The headless shell draws WebGL in software, under a 4× CPU slowdown, so this overstates a phone with a GPU. The idle spin isn't the cause: with reduced motion forced on (no loop), blocking time was the same or higher. Its main-thread work comes in small frames that don't block.
 
 ## Not built yet
 
