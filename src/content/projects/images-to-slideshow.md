@@ -13,7 +13,7 @@ The other half of [Shotlify](/projects/shotlify/). Shotlify captures the frames 
 
 - No waiting on a frozen page. You upload the frames, get a ticket back right away, and pick up the video when it's ready.
 - Careful with what it's sent. Every upload is checked before anything renders it, and anything that isn't a real picture is turned away.
-- Leaves nothing behind. Frames and videos are deleted once you download them, or after 30 minutes if nobody does.
+- Leaves nothing behind. Frames and videos are deleted once you download them, or after a while if nobody does.
 
 The screenshot is a real run: two frames in, one slideshow out, and the cleanup after.
 
@@ -27,6 +27,6 @@ Active. The job API works end to end on its own, checked by tests from the pure 
 - **One render at a time.** A worker takes jobs in order, since FFmpeg uses the whole CPU. A full queue answers `503` with `Retry-After` before reading the upload, and a render that runs too long is stopped.
 - **Uploads judged by their bytes.** Only PNG and JPEG pass, recognized by their first bytes, never by name or MIME type. A picture too large to decode safely is refused from its header.
 - **FFmpeg under the hood.** It runs videoshow on fluent-ffmpeg: each frame letterboxed onto a 640×360 canvas, five seconds per image, one-second crossfades, H.264 at 25 fps. Silent for now.
-- **Leaves nothing behind.** A job is deleted after its video is fully downloaded, a sweeper removes finished jobs after 30 minutes, and leftovers from an earlier run are cleared at startup.
+- **Leaves nothing behind.** A job is deleted after its video is fully downloaded, a sweeper removes finished jobs once they expire, and leftovers from an earlier run are cleared at startup.
 - **Four layers of tests.** Pure logic, HTTP routes with the render faked, real FFmpeg, and a smoke run that goes from upload to a playable video.
 - **Self-contained binaries.** FFmpeg and ffprobe come from npm installer packages, so nothing has to be installed on the host.
