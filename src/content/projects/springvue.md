@@ -11,15 +11,17 @@ order: 4
 
 A todo list app: you log in, then add, edit, check off and delete your own todos. The Vue 3 front end is served straight out of a Java backend. It started as a small Java app and is turning into a comparison: the same app built again in Rust, and both measured the same way.
 
+- Tested the way an attacker would. I probed my own app and found 12 problems, 3 of them serious, so they get fixed before anything is built on top of it.
+- A fair race between two languages. The rules for comparing them (same data, same work per request) are written down before any test runs.
+- One app to run. A single build script puts the Vue front end inside the Java back end, so there's only one thing to start.
+
 ## Why
 
-To strengthen my web architecture skills. I'm comfortable with Spring controllers and solid in JavaScript, so a Java CRUD app was familiar ground. Rust is new territory, so the next step is building the same API again in Actix and seeing how the two compare.
+To strengthen my web architecture skills. I'm comfortable with Java and solid in JavaScript, so a Java app with a login and a list was familiar ground. Rust is new territory, so the next step is building the same back end again in Rust and seeing how the two compare.
 
 ## Status
 
-The Java app works. Before measuring anything, I reviewed it the way an attacker would and found 12 problems, 3 of them serious. Turns out past me left a few gaps. The fixes come first, so the comparison measures the fixed code.
-
-The Rust version is barely started, and the comparison is planned but not run yet.
+The Java app works. Turns out past me left a few gaps, so the security fixes come first, and the comparison measures the fixed code. The Rust version is barely started, and the comparison is planned but not run yet.
 
 ## Technical details
 
