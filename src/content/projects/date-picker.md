@@ -9,18 +9,22 @@ imageAlt: "The picker open in dark mode under a field reading 11/03/2026: a Nove
 order: 1
 ---
 
-I built this in 2023 as a proof of concept: a date picker that looks the same everywhere, unlike the built-in date input, which changes with every browser. Coming back to it, I found it didn't build, and picking a date from the calendar erased it a moment later. Date pickers look like a weekend project. They're more of a lesson in humility.
+A consistent date picker that looks and works the same in every browser, unlike the built-in HTML date input. Date pickers look like a weekend project, though in practice they're more of a lesson in humility.
+
+- Works with only a keyboard. Full navigation using arrow keys, Page Up/Down, Home/End, and Escape.
+- Behaves like a normal form field. Submits, validates, resets, and disables natively inside standard HTML forms.
+- Gives clear error messages. Automatically formats loose input (like 4/3/2023) and explains invalid dates specifically.
 
 ## Status
 
-Done for now. It works well with the Orca screen reader, though NVDA and VoiceOver are still untested, and the typed format is US-only (MM/DD/YYYY), whatever the locale.
+Done for now. It works well with the Orca screen reader on Linux, though NVDA and VoiceOver are still untested, and the typed format is US-only (MM/DD/YYYY) regardless of locale.
 
 ## Technical details
 
 - **Keyboard support** following the WAI-ARIA date picker pattern: arrow keys, Page Up and Page Down, Home and End, and Escape, with focus going back where it came from.
 - **Works in forms.** It submits, validates, resets and disables like a native input, which an input inside a web component doesn't do on its own.
 - **Forgiving input, specific errors.** 4/3/2023 becomes 04/03/2023, and a bad date says what's wrong, like "February 2023 has 28 days."
-- **Restylable.** Colors come from CSS custom properties (`--date-picker-accent`, `--date-picker-background` and others), so a site can match its own theme.
+- **Restylable.** Colors come from CSS custom properties (`--consistent-date-picker-accent`, `--consistent-date-picker-background` and others), so a site can match its own theme.
 - **Checked in a real browser.** Playwright and axe check it against WCAG 2.2 AA in light and dark mode, plus what a fake DOM can't see: focus rings, 400% zoom, and the page not jumping when the calendar opens.
 - **Date math that survives daylight saving time.** The tests run in São Paulo's time zone, where midnight once didn't exist.
 
