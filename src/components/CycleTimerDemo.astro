@@ -1,0 +1,77 @@
+---
+// The live Cycle Timer, a web component copied in from its own repo (src/vendor/cycle-timer/SOURCE.md).
+// Its script and font load on this project's page only. See docs/content.md#live-demos.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  image?: ImageMetadata;
+  imageAlt?: string;
+}
+const { image, imageAlt = '' } = Astro.props;
+---
+
+<div class="demo">
+  <cycle-timer duration="65"></cycle-timer>
+  {
+    image && (
+      <noscript>
+        <Image class="shot" src={image} alt={imageAlt} widths={[480, 840]} sizes="(min-width: 46rem) 42rem, calc(100vw - 2rem)" />
+      </noscript>
+    )
+  }
+</div>
+
+<script>
+  import '../vendor/cycle-timer/cycle-timer.js';
+</script>
+
+<style>
+  /* TR2N, trimmed to the timer's digits and title (4.5 KB). Only this page declares it. */
+  @font-face {
+    font-family: 'Tr2n';
+    src: url('../vendor/cycle-timer/tr2n-subset.woff2') format('woff2');
+    font-display: swap;
+  }
+  .demo {
+    margin: 2rem 0 0.5rem;
+    container-type: inline-size;
+  }
+  /* Until the script defines it, the element is empty and takes no space; when it appears, the page
+     would jump (CLS). So hold its exact height, which depends only on its width:
+     fixed parts + the dial (min(340px, width - 40px)) + the title (clamp(24px, 7.7% of width, 34px)).
+     The fixed parts were measured at every width from 240 to 440px (docs/performance-seo.md#layout-shift);
+     the timer stacks its buttons at 400px and narrower. Re-measure after updating the vendored copy. */
+  cycle-timer:not(:defined) {
+    --w: min(440px, 100cqi);
+    display: block;
+    max-width: 440px;
+    height: calc(259.5px + min(340px, var(--w) - 40px) + clamp(24px, var(--w) * 0.077, 34px));
+  }
+  @container (max-width: 400px) {
+    cycle-timer:not(:defined) {
+      height: calc(435.5px + min(340px, var(--w) - 40px) + clamp(24px, var(--w) * 0.077, 34px));
+    }
+  }
+  /* The site's tokens, so it follows the theme toggle. */
+  cycle-timer {
+    --cycle-timer-bg: var(--bg);
+    --cycle-timer-ink: var(--text);
+    --cycle-timer-accent: var(--wire);
+    --cycle-timer-on-accent: var(--bg);
+    --cycle-timer-muted: var(--muted);
+    --cycle-timer-track: var(--rule);
+    --cycle-timer-line: var(--muted);
+    --cycle-timer-focus: var(--wire);
+    --cycle-timer-ui-font: var(--font);
+    /* An outline, not a border: it takes no space, so the timer's width (and its 400px breakpoint)
+       is exactly the width the reservation below works from. */
+    outline: 1px solid var(--rule);
+    outline-offset: -1px;
+    border-radius: 16px;
+  }
+  .shot {
+    width: 100%;
+    height: auto;
+  }
+</style>

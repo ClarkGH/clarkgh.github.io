@@ -13,6 +13,7 @@ How the site keeps Lighthouse happy: fast first paint (LCP), nothing jumping aro
 - [JavaScript](#javascript)
 - [Layout shift](#layout-shift)
     - [Collapsed sections and CLS](#collapsed-sections-and-cls)
+    - [The live timer and CLS](#the-live-timer-and-cls)
 - [Metadata](#metadata)
     - [Social cards](#social-cards)
         - [How the default card is built](#how-the-default-card-is-built)
@@ -59,6 +60,8 @@ Piazzolla comes from Google Fonts, but it's **downloaded at build time** by Astr
 
 The font is variable. The config asks for weights 300 to 600 (what the site uses) and the optical-size axis (8 to 30), which `font-optical-sizing: auto` uses to adjust letterforms by size. That's one file per style, about 50 KB each.
 
+**TR2N, on one page.** The Cycle Timer's digits and title use TR2N, trimmed to just those characters: a 4.5 KB WOFF2. Only that project page declares it, so no other page downloads it, and it isn't preloaded, so it never competes with Piazzolla. Its swap can't move anything: the digits sit in fixed-width boxes and the timer's height is reserved ([below](#the-live-timer-and-cls)).
+
 ### Fallback fonts
 
 The `@font-face` rules are at the top of [global.css](../src/styles/global.css). Astro's generated fallback is off (`optimizedFallbacks: false`) because it fell short twice. On 2026-11-13 the live site scored **CLS 0.265** on PageSpeed:
@@ -102,6 +105,7 @@ There's very little, and none of it blocks rendering:
 - **The theme script** is a few bytes, inline in the `<head>`. It has to run before paint (see [site-shell.md](site-shell.md#no-flash-on-load)).
 - **Base's script** (theme toggle, menu) and **the wireframe** are module scripts, which are deferred by default. Astro inlines Base's because it's tiny. The wireframe module is about 6 KB and loads as a file.
 - The wireframe's loop only runs while something moves, and stops while the canvas is off screen ([wireframe.md](wireframe.md#when-the-loop-runs)).
+- **The Cycle Timer** is a module of about 18 KB (6.6 KB gzipped), loaded only on its project page ([content.md](content.md#live-demos)). While it runs it wakes once a second, and not at all while paused.
 
 ## Layout shift
 
@@ -116,6 +120,7 @@ Things that would make content jump, and how each is held still:
 | The spin button appearing | Its space is reserved with `visibility: hidden` until the script runs |
 | Theme applied late | The inline pre-paint theme script |
 | Opening a project's "Technical details" | Nothing needed: see below |
+| The Cycle Timer appearing when its script runs | Its exact height is reserved, see [below](#the-live-timer-and-cls) |
 
 ### Collapsed sections and CLS
 
@@ -125,6 +130,20 @@ A project's "Technical details" section ([content.md](content.md#technical-detai
 - **It opens instantly.** Only the 150 ms chevron turn animates, never the height, so no shift lands after the 500 ms window.
 
 **Measured on 2026-11-27,** on VectorRAGNuxt from a production build: Lighthouse mobile gave Performance 100, Accessibility 100 and CLS 0. A Playwright check opened the section by click, then closed and reopened it by keyboard. It recorded 3 layout shifts, all flagged as user input, so none counted.
+
+### The live timer and CLS
+
+Until its script defines it, `<cycle-timer>` is an empty element with no height. Then it suddenly needs 630–810px, and everything under it jumps. Before the fix that was CLS 0.11 on desktop and 0.24 on a phone.
+
+So [CycleTimerDemo.astro](../src/components/CycleTimerDemo.astro) gives `cycle-timer:not(:defined)` the timer's exact height. The timer's layout never wraps: it has one breakpoint (buttons stacked at 400px and narrower), and every row has a fixed height. So its height depends only on its width:
+
+- **fixed parts:** 259.5px above 400px wide, 435.5px at 400px and below;
+- **the dial:** `min(340px, width - 40px)`;
+- **the title:** `clamp(24px, 7.7% of the width, 34px)`.
+
+The fixed parts were measured in the built page at every width from 240 to 440px, and matched to within 0.02px. With the script blocked, the reserved box matched the real timer at 320, 360, 390, 414, 480, 768 and 1280px, and CLS was 0.001 or less at each (2026-11-28). The outline around it is an outline, not a border, because a border would change the width the breakpoint sees.
+
+**Re-measure after copying a new build of the timer.** If its layout changed, the numbers here are wrong and the page will jump.
 
 ## Metadata
 
@@ -220,6 +239,7 @@ Lighthouse needs Chrome. Either:
 | `/projects/springvue/` | 100 | 100 | 100 | 100 | 100 | 0.015 | 1.4 s |
 | `/projects/shotlify/` | 100 | 100 | 100 | 100 | 100 | 0 | 1.6 s |
 | `/projects/images-to-slideshow/` | 100 | 100 | 100 | 100 | 100 | 0 | 1.5 s |
+| `/projects/cycle-timer/` (added later that day, with `/` re-run: unchanged) | 100 | 100 | 100 | 100 | 100 | 0.001 | 0.6 s |
 
 Agentic Browsing counts a missing `/llms.txt` or ARD manifest as "not applicable" once Lighthouse can fetch them. The site now has an `/llms.txt` anyway ([why](#llmstxt)).
 

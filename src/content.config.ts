@@ -26,6 +26,9 @@ const projects = defineCollection({
         beforeImageAlt: z.string().min(1).optional(),
         // The caption under it, e.g. "The 2023 version."
         beforeCaption: z.string().min(1).optional(),
+        // A live demo shown in place of the screenshot on the project page. The screenshot is still
+        // used for the home page thumbnail, the social card, and visitors without JavaScript.
+        demo: z.enum(['cycle-timer']).optional(),
       })
       .refine((d) => !d.image || d.imageAlt, {
         message: 'imageAlt is required when image is set',

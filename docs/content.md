@@ -11,6 +11,7 @@ Projects are Markdown files with frontmatter. Astro validates them against a sch
 - [Screenshots](#screenshots)
     - [Writing alt text](#writing-alt-text)
 - [Technical details](#technical-details)
+- [Live demos](#live-demos)
 - [Where a project shows up](#where-a-project-shows-up)
 - [Rules it follows](#rules-it-follows)
 - [Not built yet](#not-built-yet)
@@ -26,6 +27,8 @@ Projects are Markdown files with frontmatter. Astro validates them against a sch
 | [index.astro](../src/pages/index.astro) | The project index on the home page |
 | [[id].astro](../src/pages/projects/[id].astro) | One page per project |
 | [sitemap.xml.ts](../src/pages/sitemap.xml.ts) | Lists the home page and every project page |
+| [CycleTimerDemo.astro](../src/components/CycleTimerDemo.astro) | The live timer on its project page, see [Live demos](#live-demos) |
+| [src/vendor/](../src/vendor/) | Built code copied in from Clark's other repos. Never edited here |
 
 ## The big picture
 
@@ -79,6 +82,7 @@ The write-up, in Markdown. Use ## for sections: the page title is the only h1.
 | `beforeImage` | image, optional | An older version's screenshot. It's shown at the end of the visible page, above Technical details, as a captioned figure, so readers can compare. Markdown images aren't allowed on pages with Technical details, so it lives in frontmatter |
 | `beforeImageAlt` | string, optional | **Required with `beforeImage`** |
 | `beforeCaption` | string, optional | **Required with `beforeImage`**, e.g. "Before: the 2023 version." |
+| `demo` | enum, optional | A live demo shown in place of the screenshot on the project page. Only `cycle-timer` so far, see [Live demos](#live-demos) |
 
 The first project by `order` is the lead, with a bigger title and summary.
 
@@ -123,6 +127,15 @@ Done. …
 - **It's still in the page's HTML,** so search engines and AI tools read it even while it's closed.
 
 It uses the same disclosure pattern as the learning menu, see [site-shell.md](site-shell.md#the-learning-menu). Why it doesn't affect layout shift: [performance-seo.md](performance-seo.md#collapsed-sections-and-cls).
+
+## Live demos
+
+A project page can show the real thing instead of a screenshot: set `demo` in the frontmatter. The only one today is `cycle-timer`.
+
+- **The code lives in its own repo.** There, `pnpm build && pnpm vendor ../portfolio` copies the built files into `src/vendor/cycle-timer/` and writes `SOURCE.md` with the commit they came from. Fix the timer there, not here.
+- **[CycleTimerDemo.astro](../src/components/CycleTimerDemo.astro)** loads the script and the font on that page only. It maps the site's color tokens and Piazzolla onto the timer's `--cycle-timer-*` properties, so it follows the theme toggle. The timer's digits and title use TR2N, the one place the site isn't serif.
+- **The screenshot still matters.** It's the home page thumbnail and the social card, and visitors without JavaScript see it instead (`<noscript>`).
+- **After copying a new build,** re-measure the reserved height ([performance-seo.md](performance-seo.md#the-live-timer-and-cls)), or the page can jump when the timer appears.
 
 ## Where a project shows up
 

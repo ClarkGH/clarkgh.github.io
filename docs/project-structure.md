@@ -25,6 +25,8 @@ src/
 │   │   ├── Piazzolla-Italic-Variable.ttf
 │   │   └── Piazzolla-Variable.ttf
 │   └── projects/                  # screenshots; Astro resizes them and serves WebP
+│       ├── cycle-timer-2015.png   # the 2015 version, shown as "Before" for comparison
+│       ├── cycle-timer.png
 │       ├── date-picker.png
 │       ├── images-to-slideshow.png
 │       ├── shotlify-2023.png      # the 2023 version, shown as "Before" for comparison
@@ -33,10 +35,12 @@ src/
 │       ├── springvue.png
 │       └── vector-rag-nuxt.png
 ├── components/
+│   ├── CycleTimerDemo.astro       # the live timer on its project page: script, font, theme mapping
 │   ├── LearnMenu.astro            # the learning menu: a side sheet of free resources
 │   └── Wireframe.astro            # the hero figure: canvas, caption, spin toggle
 ├── content/
 │   └── projects/                  # one Markdown file per project
+│       ├── cycle-timer.md
 │       ├── date-picker.md
 │       ├── images-to-slideshow.md
 │       ├── shotlify.md
@@ -74,6 +78,13 @@ src/
 │   └── wireframe.ts               # WebGL 2 setup, render loop, input
 ├── styles/
 │   └── global.css                 # color tokens, base type, shared classes
+├── vendor/                        # built code from Clark's other repos; never edited here
+│   └── cycle-timer/               # copied by `pnpm vendor` in the cycle-timer repo
+│       ├── SOURCE.md              # the commit it was built from
+│       ├── TR2N-License.txt       # the font's license (SIL Open Font License), kept with it
+│       ├── TR2N-Readme.txt        # the font's readme, which the license also requires
+│       ├── cycle-timer.js         # the <cycle-timer> web component, one ES module
+│       └── tr2n-subset.woff2      # TR2N trimmed to the timer's digits and title
 ├── content.config.ts              # the projects collection schema
 ├── projectStructure.spec.ts       # keeps this tree honest
 └── workflowPins.spec.ts           # every Action in .github/workflows/ is pinned to a commit SHA
