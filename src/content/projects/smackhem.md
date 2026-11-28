@@ -9,11 +9,15 @@ imageAlt: "The engine running in the browser: flat-shaded towers, cubes, pyramid
 order: 2
 ---
 
-A game engine for the browser, inspired by Drakkhen's exploration and CrossCode's use of web technologies. I wrote the renderer and the math myself, because learning how they work is the point. It's my first step toward putting a game I'm proud of in front of other people.
+A game engine for the browser. I wrote the renderer and the math myself, because learning how they work is the point.
 
-## How I work on it
+- Explore a 3D world in the browser. The sun and moon move through a day/night cycle, and the map loads in pieces as you walk.
+- Small and quick to load. I measured the size and load time of all of its roughly 300 commits, so I can tell when a change makes it slower.
+- Planned before it's built. Every system gets a written design doc before it gets code, tasks are tracked as GitHub issues, and 64 test files check the engine.
 
-The design documents drive the project: every system gets a written spec before it gets code, and the spec stays up to date as things change. Tasks are tracked as GitHub issues, and 64 test files cover the engine.
+## Status
+
+Active. Exploring, lighting, sound and a first battle system all work in the browser. Next up are 2D scenes you can step into, and in the long run a version that runs outside the browser.
 
 ## Technical details
 
