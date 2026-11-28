@@ -11,11 +11,13 @@ order: 3
 
 Describe a car in plain words, like "small electric car" or "2018 accord," and it finds the closest real models in government data. I built it to learn retrieval-augmented generation (RAG) end to end: getting the data, searching it, measuring whether a change actually helped, and letting an AI answer without making things up.
 
+- Search by meaning, not exact words. "Small electric car" finds small electric cars, even when no car's name says so.
+- AI picks you can trust. The AI explains which results fit and why, and code checks every answer before you see it, so it can't name a car the search didn't find.
+- Works inside AI assistants. The same search is a tool that assistants like Claude Code can use.
+
 ## Status
 
-Done. Search, the AI answer and the MCP server all work end to end, with unit and integration tests.
-
-The biggest win was a cheap one: adding a short AI-written description to each car took the ranking score (nDCG@5) on my hand-labeled searches from 0.82 to 0.99.
+Done. Search, the AI answer and the MCP server all work end to end, with unit and integration tests. The biggest win was a cheap one: adding a short AI-written description to each car took the ranking score (nDCG@5) on my hand-labeled searches from 0.82 to 0.99, so the best matches almost always made the top five.
 
 Where I stopped: search still stumbles on some everyday phrasing, like "gas efficient car," and it's built to run on my own computer, not the public internet.
 
