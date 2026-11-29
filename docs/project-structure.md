@@ -39,6 +39,7 @@ src/
 │   ├── LearnMenu.astro            # the learning menu: a side sheet of free resources
 │   └── Wireframe.astro            # the hero figure: canvas, caption, spin toggle
 ├── content/
+│   ├── resume.md                  # the resume's body, imported by pages/resume.astro
 │   └── projects/                  # one Markdown file per project
 │       ├── cycle-timer.md
 │       ├── date-picker.md
@@ -69,6 +70,7 @@ src/
 │   ├── og.png.ts                  # the social card, rendered with sharp at build time
 │   ├── projects/
 │   │   └── [id].astro             # one page per project
+│   ├── resume.astro               # /resume/: heading block + resume.md
 │   └── sitemap.xml.ts             # hand-rolled sitemap
 ├── scripts/
 │   ├── geometry.spec.ts

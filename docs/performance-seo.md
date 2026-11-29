@@ -198,13 +198,13 @@ It's escaped before it's written into the page, see [security.md](security.md#st
 
 ### llms.txt
 
-`/llms.txt` is a Markdown summary of the site for AI assistants, following the [llmstxt.org](https://llmstxt.org/) proposal: an H1, a one-line summary, then each project with its summary, status, page and repo. [llms.txt.ts](../src/pages/llms.txt.ts) builds it from the project collection on every build (the text comes from [llmsTxt.ts](../src/lib/llmsTxt.ts)), so it can't fall behind the pages.
+`/llms.txt` is a Markdown summary of the site for AI assistants, following the [llmstxt.org](https://llmstxt.org/) proposal: an H1, a one-line summary, then each project with its summary, status, page and repo, then the resume and contact links. [llms.txt.ts](../src/pages/llms.txt.ts) builds it from the project collection on every build (the text comes from [llmsTxt.ts](../src/lib/llmsTxt.ts)), so it can't fall behind the pages.
 
 It also makes Lighthouse's Agentic Browsing audit predictable. Without the file, the audit depended on how GitHub Pages answered a missing file: a 404 passed as "not applicable," but a one-off 503 failed it (2026-11-18).
 
 ### Sitemap and robots.txt
 
-- **`/sitemap.xml`** is a 10-line endpoint rather than `@astrojs/sitemap`: it lists the home page and every project. New projects show up on their own.
+- **`/sitemap.xml`** is a 10-line endpoint rather than `@astrojs/sitemap`: it lists the home page, the resume and every project. New projects show up on their own.
 - **`/robots.txt`** allows everything and points to the sitemap.
 - Every page also has `<link rel="sitemap">`.
 

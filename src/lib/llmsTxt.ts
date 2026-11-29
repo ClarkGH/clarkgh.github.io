@@ -35,6 +35,7 @@ export function buildLlmsTxt(projects: readonly ProjectEntry[], site: URL): stri
     '',
     '## Contact and profiles',
     '',
+    `- [Resume](${new URL('/resume/', site).href}): work history, skills and education`,
     `- Email: [${OWNER.email}](mailto:${OWNER.email})`,
     `- [GitHub](${OWNER.github})`,
     `- [LinkedIn](${OWNER.linkedin})`,

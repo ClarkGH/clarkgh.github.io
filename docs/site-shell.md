@@ -75,8 +75,8 @@ That script lives in [themeInit.ts](../src/lib/themeInit.ts) rather than inline 
 
 ## Header and footer
 
-- **Header:** the name (home link), Projects, GitHub, LinkedIn, Email (a `mailto:` link), the theme button and the menu button (a three-line SVG drawn like the theme icon).
-- **Narrow screens:** below 40rem, GitHub, LinkedIn and Email are hidden from the header. Below 30rem, so is Projects (the list is right under the hero). This keeps the header on one line down to 320px, which WCAG's reflow rule (1.4.10) needs.
+- **Header:** the name (home link), Projects, Resume, GitHub, LinkedIn, Email (a `mailto:` link), the theme button and the menu button (a three-line SVG drawn like the theme icon).
+- **Narrow screens:** below 40rem, GitHub, LinkedIn and Email are hidden from the header. Below 30rem, so is Projects (the list is right under the hero). Resume always shows, since no other link on a phone leads to it. This keeps the header on one line down to 320px, which WCAG's reflow rule (1.4.10) needs.
 - **Footer:** the copyright line, plus "Find me on GitHub and LinkedIn, or email …" with the address written out, on every page, so the profiles and email are always reachable even when the header hides them. The address lives in `OWNER` in [site.ts](../src/lib/site.ts). It's a plain `mailto:` link, not hidden behind JavaScript or CSS tricks, which break it for people without JavaScript and for some screen readers; spam filtering is left to the inbox.
 
 One gotcha: Astro's HTML compressor drops a line break between a word and a link that starts the next line, so `and\n<a>` renders as "and<a>" with no space. Keep a word and the link after it on the same line.

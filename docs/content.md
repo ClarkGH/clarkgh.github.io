@@ -13,6 +13,7 @@ Projects are Markdown files with frontmatter. Astro validates them against a sch
 - [Technical details](#technical-details)
 - [Live demos](#live-demos)
 - [Where a project shows up](#where-a-project-shows-up)
+- [The resume](#the-resume)
 - [Rules it follows](#rules-it-follows)
 - [Not built yet](#not-built-yet)
 - [Navigation](#navigation)
@@ -26,7 +27,8 @@ Projects are Markdown files with frontmatter. Astro validates them against a sch
 | [src/assets/projects/](../src/assets/projects/) | Screenshots, referenced from frontmatter |
 | [index.astro](../src/pages/index.astro) | The project index on the home page |
 | [[id].astro](../src/pages/projects/[id].astro) | One page per project |
-| [sitemap.xml.ts](../src/pages/sitemap.xml.ts) | Lists the home page and every project page |
+| [sitemap.xml.ts](../src/pages/sitemap.xml.ts) | Lists the home page, the resume and every project page |
+| [resume.md](../src/content/resume.md) / [resume.astro](../src/pages/resume.astro) | The resume, see [The resume](#the-resume) |
 | [CycleTimerDemo.astro](../src/components/CycleTimerDemo.astro) | The live timer on its project page, see [Live demos](#live-demos) |
 | [src/vendor/](../src/vendor/) | Built code copied in from Clark's other repos. Never edited here |
 
@@ -143,6 +145,15 @@ A project page can show the real thing instead of a screenshot: set `demo` in th
 - **Its own page**, with the screenshot, stack, repo link and the rendered write-up.
 - **The sitemap**, automatically.
 - **The hero paragraph** in [index.astro](../src/pages/index.astro) only if you add it by hand. That copy is written, not generated.
+
+## The resume
+
+`/resume/` is an HTML page, not a PDF: screen readers, search engines and AI tools read HTML well and PDFs poorly.
+
+- **The body** is [resume.md](../src/content/resume.md), plain Markdown. It isn't a collection (there's only one), so [resume.astro](../src/pages/resume.astro) imports it directly.
+- **The heading block** (title, tagline, location, LinkedIn) is in resume.astro.
+- **No phone, street address or email** on the page. The header and footer still link email, like every page.
+- **Shows up in** the header nav, the sitemap and `/llms.txt`.
 
 ## Rules it follows
 

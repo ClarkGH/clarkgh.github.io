@@ -42,6 +42,10 @@ describe('buildLlmsTxt', () => {
     expect(text).toContain(`(${OWNER.linkedin})`);
   });
 
+  it('links the resume page', () => {
+    expect(buildLlmsTxt([], site)).toContain('[Resume](https://example.com/resume/)');
+  });
+
   it('has a well-formed email address to link to', () => {
     expect(OWNER.email).toMatch(/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i);
   });

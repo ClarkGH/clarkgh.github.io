@@ -1,0 +1,69 @@
+---
+// The resume page. The body is Markdown (src/content/resume.md); see docs/content.md#the-resume.
+import Base from '../layouts/Base.astro';
+import { PROFILE_REL } from '../lib/externalLinks';
+import { OWNER } from '../lib/site';
+import { Content } from '../content/resume.md';
+
+const linkedinLabel = OWNER.linkedin.replace(/^https:\/\/www\./, '').replace(/\/$/, '');
+---
+
+<Base title="Resume" description="Clark Hinchcliff's resume: senior frontend engineer, with work history, skills and education.">
+  <article>
+    <h1>Resume</h1>
+    <p class="role">Senior Frontend Engineer</p>
+    <p class="tagline">Building Reusable Design Systems That Accelerate Development and Ensure Consistency</p>
+    <p class="where">
+      Louisville, KY area. <a href={OWNER.linkedin} rel={PROFILE_REL}>{linkedinLabel}</a>
+    </p>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
+
+<style>
+  article {
+    max-width: 42rem;
+    padding-top: 1.5rem;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 7vw, 3.75rem);
+    font-weight: 330;
+    letter-spacing: -0.022em;
+    margin: 0 0 0.75rem;
+  }
+  .role {
+    font-size: 1.375rem;
+    line-height: 1.5;
+    margin: 0;
+  }
+  .tagline {
+    font-style: italic;
+    margin: 0.25rem 0 0;
+  }
+  .where {
+    color: var(--muted);
+    margin: 0.75rem 0 0;
+  }
+  .prose :global(h2) {
+    font-size: 1.6rem;
+    margin: 2.5rem 0 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .prose :global(h3) {
+    font-size: 1.3rem;
+    margin: 2rem 0 0.25rem;
+  }
+  /* The line under a company: title and years. */
+  .prose :global(h3 + p) {
+    font-style: italic;
+    color: var(--muted);
+    margin-top: 0;
+  }
+  .prose :global(li) {
+    margin-bottom: 0.4rem;
+  }
+  .prose :global(li::marker) {
+    color: var(--muted);
+  }
+</style>
