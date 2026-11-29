@@ -6,7 +6,7 @@ stack: [Java, Spring Boot, Vue 3, Pinia, PostgreSQL, Rust, Actix]
 status: active
 image: ../../assets/projects/springvue.png
 imageAlt: "The Vue todo app: a box for adding todos, then four todos with Edit and Delete buttons, two of them checked off."
-order: 4
+order: 5
 ---
 
 A todo list app: you log in, then add, edit, check off and delete your own todos. The Vue 3 front end is served straight out of a Java backend. It started as a small Java app and is turning into a comparison: the same app built again in Rust, and both measured the same way.

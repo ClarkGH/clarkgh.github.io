@@ -1,4 +1,4 @@
-// A hand-rolled sitemap: six pages don't need the @astrojs/sitemap dependency.
+// A hand-rolled sitemap: a few pages don't need the @astrojs/sitemap dependency.
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 

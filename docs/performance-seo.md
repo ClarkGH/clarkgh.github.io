@@ -149,7 +149,7 @@ The fixed parts were measured in the built page at every width from 240 to 440px
 
 Every page gets, from [Base.astro](../src/layouts/Base.astro):
 
-- **`<title>`:** "Clark Hinchcliff – Frontend Engineer" on the home page, "Project – Clark Hinchcliff" elsewhere. The home title is the line most people see first in search results and link previews, so it says what the job is, not just the name.
+- **`<title>`:** "Clark Hinchcliff – Senior Frontend Engineer" on the home page, "Project – Clark Hinchcliff" elsewhere. The home title is the line most people see first in search results and link previews, so it says what the job is, not just the name.
 - **`<meta name="description">`:** the project's `summary`, or the home page's own description.
 - **`<link rel="canonical">`:** the page's absolute URL, so crawlers treat it as the one true address.
 - **`<html lang="en">`.**

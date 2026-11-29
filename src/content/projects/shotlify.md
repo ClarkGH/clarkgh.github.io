@@ -9,7 +9,7 @@ imageAlt: "The redesigned workspace: a Mars rover video paused on a rocky landsc
 beforeImage: ../../assets/projects/shotlify-2023.png
 beforeImageAlt: "The 2023 landing page: the Shotlify name in a red-to-blue gradient, links to Home, Videos and Images, and a welcome message."
 beforeCaption: "Before: the 2023 version."
-order: 5
+order: 4
 ---
 
 Drop in one or more videos, pause on the moment you want, and capture it as a still. Your own photos can go in alongside the captures, and the set will become a slideshow with transitions, with music coming back soon. Think wedding videos, without paying someone to cut one together.

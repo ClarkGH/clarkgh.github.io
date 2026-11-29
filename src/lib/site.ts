@@ -2,7 +2,7 @@
 
 export const OWNER = {
   name: 'Clark Hinchcliff',
-  jobTitle: 'Frontend Engineer',
+  jobTitle: 'Senior Frontend Engineer',
   email: 'clarkhinchcliff@gmail.com',
   github: 'https://github.com/ClarkGH',
   linkedin: 'https://www.linkedin.com/in/clarkgh/',
