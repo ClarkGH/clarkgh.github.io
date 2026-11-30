@@ -14,6 +14,7 @@ How the site keeps Lighthouse happy: fast first paint (LCP), nothing jumping aro
 - [Layout shift](#layout-shift)
     - [Collapsed sections and CLS](#collapsed-sections-and-cls)
     - [The live timer and CLS](#the-live-timer-and-cls)
+    - [The live date picker and CLS](#the-live-date-picker-and-cls)
 - [Metadata](#metadata)
     - [Social cards](#social-cards)
         - [How the default card is built](#how-the-default-card-is-built)
@@ -106,6 +107,7 @@ There's very little, and none of it blocks rendering:
 - **Base's script** (theme toggle, menu) and **the wireframe** are module scripts, which are deferred by default. Astro inlines Base's because it's tiny. The wireframe module is about 6 KB and loads as a file.
 - The wireframe's loop only runs while something moves, and stops while the canvas is off screen ([wireframe.md](wireframe.md#when-the-loop-runs)).
 - **The Cycle Timer** is a module of about 18 KB (6.6 KB gzipped), loaded only on its project page ([content.md](content.md#live-demos)). While it runs it wakes once a second, and not at all while paused.
+- **The date picker** (with Lit and Floating UI) is a module of about 53 KB (17 KB brotli), loaded only on its project page. It does nothing until someone uses it.
 
 ## Layout shift
 
@@ -144,6 +146,12 @@ So [CycleTimerDemo.astro](../src/components/CycleTimerDemo.astro) gives `cycle-t
 The fixed parts were measured in the built page at every width from 240 to 440px, and matched to within 0.02px. With the script blocked, the reserved box matched the real timer at 320, 360, 390, 414, 480, 768 and 1280px, and CLS was 0.001 or less at each (2026-11-28). The outline around it is an outline, not a border, because a border would change the width the breakpoint sees.
 
 **Re-measure after copying a new build of the timer.** If its layout changed, the numbers here are wrong and the page will jump.
+
+### The live date picker and CLS
+
+Before its script runs, `<consistent-date-picker>` shows its fallback input (96px tall). Once defined, the picker is 102.3px tall at every width, because its field has a fixed max width and never wraps. [DatePickerDemo.astro](../src/components/DatePickerDemo.astro) gives the element `min-height: 6.4rem` (102.4px) in both states, so nothing under it moves. The hint and buttons use `visibility`, not `display`, so they take their space before they show.
+
+Measured 2026-11-30 in the built page: the same height with and without JavaScript in Chromium, Firefox and WebKit, and CLS 0 at 320px and 1280px in Chromium. The calendar opens as an overlay, so it moves nothing either. **Re-measure after updating the package.**
 
 ## Metadata
 

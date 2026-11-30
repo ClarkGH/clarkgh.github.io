@@ -1,0 +1,129 @@
+---
+// The live date picker, installed from npm (consistent-date-picker). Its script loads on this project's
+// page only. See docs/content.md#live-demos.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  image?: ImageMetadata;
+  imageAlt?: string;
+}
+const { image, imageAlt = '' } = Astro.props;
+---
+
+<div class="demo">
+  <form class="try" data-picker-demo>
+    <consistent-date-picker name="date" label="Pick a date" required>
+      <label>Pick a date (MM/DD/YYYY) <input name="date" required /></label>
+    </consistent-date-picker>
+    <p class="hint">Open the calendar, then try the arrow keys.</p>
+    <div class="actions">
+      <button type="submit">Submit</button>
+      <button type="reset">Reset</button>
+    </div>
+    <p class="result" role="status"></p>
+  </form>
+  {
+    image && (
+      <noscript>
+        <Image class="shot" src={image} alt={imageAlt} widths={[480, 840]} sizes="(min-width: 46rem) 42rem, calc(100vw - 2rem)" />
+      </noscript>
+    )
+  }
+</div>
+
+<script>
+  import 'consistent-date-picker/define';
+  import { submittedMessage } from '../lib/datePickerDemo';
+
+  const form = document.querySelector<HTMLFormElement>('[data-picker-demo]');
+  const result = form?.querySelector<HTMLElement>('.result');
+  if (form && result) {
+    // The site's CSP blocks real form submits (form-action 'none'), so show what would have been sent.
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      result.textContent = submittedMessage(new FormData(form).get('date'));
+    });
+    form.addEventListener('reset', () => {
+      result.textContent = '';
+    });
+  }
+</script>
+
+<style>
+  .demo {
+    margin: 2rem 0 0.5rem;
+  }
+  /* Until the script defines it, only the fallback input shows. Hold the picker's measured height so
+     the page doesn't jump when it appears (docs/performance-seo.md#the-live-date-picker-and-cls). */
+  consistent-date-picker {
+    display: block;
+    min-height: var(--picker-height);
+  }
+  /* The site's tokens, so it follows the theme toggle. The error color is left to the picker: it
+     follows color-scheme, which the theme toggle sets. */
+  consistent-date-picker {
+    /* Measured 2026-11-30: 102.3px once defined (the same at 320px and 1280px), 96px as the fallback. */
+    --picker-height: 6.4rem;
+    --consistent-date-picker-background: var(--bg);
+    --consistent-date-picker-text-color: var(--text);
+    --consistent-date-picker-border-color: var(--muted);
+    --consistent-date-picker-radius: 8px;
+    --consistent-date-picker-accent: var(--wire);
+    --consistent-date-picker-accent-text: var(--bg);
+  }
+  consistent-date-picker::part(input) {
+    color: var(--text);
+    background: var(--well);
+    border: 1px solid var(--muted);
+    border-radius: 6px;
+  }
+  /* The fallback input, shown before the script loads or without JavaScript. */
+  .try label {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .try input {
+    font: inherit;
+    color: var(--text);
+    background: var(--well);
+    border: 1px solid var(--muted);
+    border-radius: 6px;
+    padding: 0.25rem 0.5rem;
+    max-width: 17.5rem;
+  }
+  /* The hint and buttons only do something once the picker runs. visibility, not display, so nothing
+     moves when they appear. */
+  .try:has(consistent-date-picker:not(:defined)) :is(.hint, .actions) {
+    visibility: hidden;
+  }
+  .hint {
+    color: var(--muted);
+    margin: 0.5rem 0 0;
+  }
+  .actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  .actions button {
+    font: inherit;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--muted);
+    border-radius: 8px;
+    padding: 0.35rem 1rem;
+    cursor: pointer;
+  }
+  .actions button:hover {
+    border-color: var(--wire);
+  }
+  .result {
+    min-height: 1.6em;
+    margin: 0.75rem 0 0;
+  }
+  .shot {
+    width: 100%;
+    height: auto;
+  }
+</style>

@@ -11,7 +11,9 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "consistent-date-picker": "^1.0.2",
+    "lit": "^3.3.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

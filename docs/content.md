@@ -30,6 +30,7 @@ Projects are Markdown files with frontmatter. Astro validates them against a sch
 | [sitemap.xml.ts](../src/pages/sitemap.xml.ts) | Lists the home page, the resume and every project page |
 | [resume.md](../src/content/resume.md) / [resume.astro](../src/pages/resume.astro) | The resume, see [The resume](#the-resume) |
 | [CycleTimerDemo.astro](../src/components/CycleTimerDemo.astro) | The live timer on its project page, see [Live demos](#live-demos) |
+| [DatePickerDemo.astro](../src/components/DatePickerDemo.astro) | The live date picker on its project page, see [Live demos](#live-demos) |
 | [src/vendor/](../src/vendor/) | Built code copied in from Clark's other repos. Never edited here |
 
 ## The big picture
@@ -132,12 +133,19 @@ It uses the same disclosure pattern as the learning menu, see [site-shell.md](si
 
 ## Live demos
 
-A project page can show the real thing instead of a screenshot: set `demo` in the frontmatter. The only one today is `cycle-timer`.
+A project page can show the real thing instead of a screenshot: set `demo` in the frontmatter: `cycle-timer` or `date-picker`.
 
 - **The code lives in its own repo.** There, `pnpm build && pnpm vendor ../portfolio` copies the built files into `src/vendor/cycle-timer/` and writes `SOURCE.md` with the commit they came from. Fix the timer there, not here.
 - **[CycleTimerDemo.astro](../src/components/CycleTimerDemo.astro)** loads the script and the font on that page only. It maps the site's color tokens and Piazzolla onto the timer's `--cycle-timer-*` properties, so it follows the theme toggle. The timer's digits and title use TR2N, the one place the site isn't serif.
 - **The screenshot still matters.** It's the home page thumbnail and the social card, and visitors without JavaScript see it instead (`<noscript>`).
 - **After copying a new build,** re-measure the reserved height ([performance-seo.md](performance-seo.md#the-live-timer-and-cls)), or the page can jump when the timer appears.
+
+The date picker works differently:
+
+- **It comes from npm** (`consistent-date-picker`, with `lit` beside it), not `src/vendor/`. Fix it in its own repo, release a new version, then update it here.
+- **[DatePickerDemo.astro](../src/components/DatePickerDemo.astro)** puts it in a small form with Submit and Reset. The CSP blocks real submits (`form-action 'none'`), so Submit shows what would have been sent ([datePickerDemo.ts](../src/lib/datePickerDemo.ts)). It maps the site's color tokens onto the picker's `--consistent-date-picker-*` properties.
+- **Without JavaScript,** the plain input inside the tag shows instead, and the screenshot shows under it (`<noscript>`). The hint and buttons stay hidden until the picker runs.
+- **After updating it,** re-measure its height ([performance-seo.md](performance-seo.md#the-live-date-picker-and-cls)).
 
 ## Where a project shows up
 

@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import CycleTimerDemo from '../../components/CycleTimerDemo.astro';
+import DatePickerDemo from '../../components/DatePickerDemo.astro';
 import Base from '../../layouts/Base.astro';
 import { EXTERNAL_REL } from '../../lib/externalLinks';
 import { projectJsonLd } from '../../lib/structuredData';
@@ -42,6 +43,7 @@ const og = project.data.image
       <a href={project.data.repo} rel={EXTERNAL_REL}>View the source on GitHub</a>
     </p>
     {project.data.demo === 'cycle-timer' && <CycleTimerDemo image={project.data.image} imageAlt={project.data.imageAlt} />}
+    {project.data.demo === 'date-picker' && <DatePickerDemo image={project.data.image} imageAlt={project.data.imageAlt} />}
     {
       project.data.image && !project.data.demo && (
         <Image

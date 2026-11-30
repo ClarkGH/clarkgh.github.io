@@ -36,6 +36,7 @@ src/
 │       └── vector-rag-nuxt.png
 ├── components/
 │   ├── CycleTimerDemo.astro       # the live timer on its project page: script, font, theme mapping
+│   ├── DatePickerDemo.astro       # example date picker (from npm) on its project page: form, theme mapping
 │   ├── LearnMenu.astro            # the learning menu: a side sheet of free resources
 │   └── Wireframe.astro            # the hero figure: canvas, caption, spin toggle
 ├── content/
@@ -53,6 +54,8 @@ src/
 ├── lib/
 │   ├── cspAudit.spec.ts
 │   ├── cspAudit.ts                # the CSP check's rules, run by scripts/checkCsp.mjs
+│   ├── datePickerDemo.spec.ts
+│   ├── datePickerDemo.ts          # the live date picker's status line
 │   ├── externalLinks.ts           # rel values for links that leave the site
 │   ├── llmsTxt.spec.ts
 │   ├── llmsTxt.ts                 # /llms.txt as Markdown, built from the project collection

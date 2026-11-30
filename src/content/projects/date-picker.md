@@ -2,11 +2,12 @@
 title: Date Picker
 summary: A calendar date picker built to work by mouse, keyboard or screen reader. Built as a Lit web component and tested against WCAG 2.2 AA.
 repo: https://github.com/ClarkGH/date-picker
-stack: [TypeScript, Lit, Popper, Vitest, Playwright, axe]
+stack: [TypeScript, Lit, Floating UI, Vitest, Playwright, axe]
 status: done
 image: ../../assets/projects/date-picker.png
 imageAlt: "The picker open in dark mode under a field reading 11/03/2026: a November 2026 calendar with the 3rd filled in blue as the selected day, a white focus outline on the 4th, and the 24th in bold as today."
 order: 1
+demo: date-picker
 ---
 
 A consistent date picker that looks and works the same in every browser, unlike the built-in HTML date input. Date pickers look like a weekend project, though in practice they're more of a lesson in humility.
