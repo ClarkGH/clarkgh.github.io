@@ -10,7 +10,7 @@ order: 1
 demo: date-picker
 ---
 
-A consistent date picker that looks and works the same in every browser, unlike the built-in HTML date input. Date pickers look like a weekend project, though in practice they're more of a lesson in humility.
+A consistent date picker that looks and works the same in every browser, unlike the built-in HTML date input. Date pickers look like a weekend project, though in practice they're more of a lesson in humility. [Available on npm](https://www.npmjs.com/package/consistent-date-picker).
 
 - Works with only a keyboard. Full navigation using arrow keys, Page Up/Down, Home/End, and Escape.
 - Behaves like a normal form field. Submits, validates, resets, and disables natively inside standard HTML forms.
@@ -18,7 +18,7 @@ A consistent date picker that looks and works the same in every browser, unlike 
 
 ## Status
 
-Done for now. It works well with the Orca screen reader on Linux, though NVDA and VoiceOver are still untested, and the typed format is US-only (MM/DD/YYYY) regardless of locale.
+Done for now. It works well with the Orca screen reader on Linux, though NVDA and VoiceOver are still untested, and the typed format is US-only (MM/DD/YYYY) regardless of locale. There's a minor UI "feature" where cells will expand in height.
 
 ## Technical details
 
