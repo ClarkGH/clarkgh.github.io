@@ -1,4 +1,4 @@
-Combines deep front-end engineering expertise with strong focus on scalable design systems, reusable component libraries, and high-performance digital experiences. Skilled in Vue, Nuxt, React, JavaScript, TypeScript, frontend architecture, Core Web Vitals optimization, WCAG accessibility, and conversion-focused UI development. Brings thoughtful, analytical, and collaborative approach to translating complex requirements into intuitive user experiences, strengthening engineering standards, and delivering measurable business results. Known for technical problem-solving, adaptability, clear communication, and ability to balance code quality, usability, and performance.
+I have over a decade of frontend-specialization. Known for designing, planning, and building out horizontal slices for verticals. I bring a keen eye, focused on user experiences. After rebuilding Picksy's acquisition page I increased user acquisition for Picksy by 15%.
 
 ## Core Competencies
 
@@ -32,7 +32,7 @@ Front End Engineer, 2022
 
 Contributed to enterprise software development through front-end and back-end technical expertise, cross-functional collaboration, and delivery of reliable, scalable application solutions.
 
-- Mastered TypeScript and developed native web components using Lit and Shadow DOM for enterprise application serving NASCAR and MLB.
+- Ramped up on TypeScript rapidly and developed native web components using Lit and Shadow DOM for enterprise application serving NASCAR and MLB.
 - Developed major front-end SQL model-query feature and supporting Ruby on Rails endpoints, expanding enterprise application functionality, and enabling more efficient data access.
 
 ### Keap, Chandler, AZ
