@@ -12,8 +12,8 @@ importers:
         specifier: ^7.4.13
         version: 7.4.13(@types/node@24.19.2)(yaml@2.9.1)
       consistent-date-picker:
-        specifier: ^1.0.2
-        version: 1.0.2(@types/react@19.3.3)(lit@3.3.3)
+        specifier: ^1.0.3
+        version: 1.0.3(@types/react@19.3.3)(lit@3.3.3)
       lit:
         specifier: ^3.3.3
         version: 3.3.3
@@ -945,8 +945,8 @@ packages:
     resolution: {integrity: sha512-dnN3ibLeoRf2HNC+OlCiNc5d2zxbLJXOtiZUudNFSXZrNSydxcCsSpRzXwfu7BBWCIfHPw+xTayeBvJCP/D8Ng==}
     engines: {node: '>= 18'}
 
-  consistent-date-picker@1.0.2:
-    resolution: {integrity: sha512-VIELrHGCm7kHremEajVyumJ/2xXGoR99/+gNMUu5883RfNPo8oBoUF+OMQGlUzOloDXhgr6HBcNFhoqze92VhA==}
+  consistent-date-picker@1.0.3:
+    resolution: {integrity: sha512-Xd3ywO7zspUjdgy6U2jOI4grssxQBPqLdeHp7BmIvIElvJ9HhtygsKD7jrk5Yyves4NhGP5qHlsNgAplEPyJDA==}
     peerDependencies:
       lit: ^3.0.0
       react: ^18.0.0 || ^19.0.0
@@ -2740,7 +2740,7 @@ snapshots:
 
   common-ancestor-path@2.0.0: {}
 
-  consistent-date-picker@1.0.2(@types/react@19.3.3)(lit@3.3.3):
+  consistent-date-picker@1.0.3(@types/react@19.3.3)(lit@3.3.3):
     dependencies:
       '@floating-ui/dom': 1.8.0
       '@lit/react': 1.0.8(@types/react@19.3.3)
