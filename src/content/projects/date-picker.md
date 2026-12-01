@@ -18,7 +18,7 @@ A consistent date picker that looks and works the same in every browser, unlike 
 
 ## Status
 
-Done for now. It works well with the Orca screen reader on Linux, though NVDA and VoiceOver are still untested, and the typed format is US-only (MM/DD/YYYY) regardless of locale. There's a minor UI "feature" where cells will expand in height.
+Done for now. It works well with the Orca screen reader on Linux, though NVDA and VoiceOver are still untested, and the typed format is US-only (MM/DD/YYYY) regardless of locale. There's a minor UI "feature" where cells will expand in height, can you reproduce it?
 
 ## Technical details
 
