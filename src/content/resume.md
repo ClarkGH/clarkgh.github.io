@@ -1,4 +1,4 @@
-I have over a decade of frontend-specialization. Known for designing, planning, and building out horizontal slices for verticals. I bring a keen eye, focused on user experiences. After rebuilding Picksy's acquisition page I increased user acquisition for Picksy by 15%.
+I have over a decade of frontend-specialization. Known for designing, planning, and building out horizontal slices for verticals. I bring a keen eye, focused on user experiences. I rebuilt Picksy's acquisition page, and in the first week of its A/B test it drew 15% more sign-ups.
 
 ## Core Competencies
 
