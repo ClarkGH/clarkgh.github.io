@@ -23,7 +23,7 @@ Try it at [slideshow-sigma.vercel.app](https://slideshow-sigma.vercel.app/).
 
 ## Status
 
-Active. Capturing and ordering frames work on the live site. Next, the Create slideshow button gets connected to [Images to Slideshow](/projects/images-to-slideshow/), so you can watch and download the result.
+Active. Capturing and ordering frames work on the live site. Create slideshow is connected to [Images to Slideshow](/projects/images-to-slideshow/) and works end to end locally: the finished video comes back to watch and download. On the live site the button stays off until when or if the render service is hosted.
 
 ## What changed
 
@@ -35,5 +35,6 @@ The 2023 version worked, but it split the job across separate pages for videos a
 - **Reordering without a library.** Dragging uses Pointer Events directly, and the move buttons make dragging optional (WCAG 2.5.7).
 - **Captures are re-encoded** as JPEGs, which drops the metadata a camera can embed, like location.
 - **Accessibility checked by a script, not just by eye.** `pnpm a11y` runs axe on every page state at desktop and phone widths, walks the whole page by keyboard, and checks focus rings, target sizes, text spacing and screen reader announcements. It's backed up by a pass with a real screen reader (Orca).
-- **A current toolchain and a Content Security Policy.** The 2023 app was upgraded to Next.js 16 and pnpm, and it sends a strict CSP: no inline or third-party scripts.
+- **Making the slideshow.** The browser sends the frames straight to the render service with an upload progress bar, then checks on the job every few seconds until the video is ready. Reloading the page mid-render picks the same job back up, and a failed upload waits for you instead of retrying blindly, so it never makes two videos.
+- **A current toolchain and a Content Security Policy.** The 2023 app was upgraded to Next.js 16, React 19 and pnpm, and it sends a strict CSP: no inline or third-party scripts.
 - **A smoke test** builds the production app, loads it in headless Chromium, and fails if the CSP is missing or the page doesn't hydrate.
