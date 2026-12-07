@@ -11,7 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "consistent-date-picker": "^1.0.3",
     "lit": "^3.3.3"
   },
