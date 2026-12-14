@@ -5,6 +5,7 @@ import CycleTimerDemo from '../../components/CycleTimerDemo.astro';
 import DatePickerDemo from '../../components/DatePickerDemo.astro';
 import Base from '../../layouts/Base.astro';
 import { EXTERNAL_REL } from '../../lib/externalLinks';
+import { stackLink } from '../../lib/stackLinks';
 import { projectJsonLd } from '../../lib/structuredData';
 import { splitTechnical } from '../../lib/technicalDetails';
 
@@ -38,7 +39,15 @@ const og = project.data.image
     <a href="/#projects" class="back">All projects</a>
     <h1>{project.data.title}</h1>
     <p class="summary">{project.data.summary}</p>
-    <p class="stack">{project.data.stack.join(', ')}</p>
+    <ul class="stack" aria-label="Built with">
+      {
+        project.data.stack.map((name) => (
+          <li>
+            <a class="pill pill-stack" href={stackLink(name)} rel={EXTERNAL_REL}>{name}</a>
+          </li>
+        ))
+      }
+    </ul>
     <p class="repo">
       <a href={project.data.repo} rel={EXTERNAL_REL}>View the source on GitHub</a>
     </p>

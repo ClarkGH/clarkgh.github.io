@@ -8,6 +8,7 @@ Projects are Markdown files with frontmatter. Astro validates them against a sch
 - [The big picture](#the-big-picture)
 - [Adding a project](#adding-a-project)
 - [The schema](#the-schema)
+    - [Statuses](#statuses)
 - [Screenshots](#screenshots)
     - [Writing alt text](#writing-alt-text)
 - [Technical details](#technical-details)
@@ -67,7 +68,7 @@ order: 6              # lower shows first
 The write-up, in Markdown. Use ## for sections: the page title is the only h1.
 ```
 
-4. Add the new files to the tree in [project-structure.md](project-structure.md#project-directory-structure), or `pnpm test` goes red.
+4. Add the new files to the tree in [project-structure.md](project-structure.md#project-directory-structure), and any new stack name to [stackLinks.ts](../src/lib/stackLinks.ts), or `pnpm test` goes red.
 5. Run `pnpm build`. The schema, the specs and the CSP check all run.
 
 ## The schema
@@ -77,8 +78,8 @@ The write-up, in Markdown. Use ## for sections: the page title is the only h1.
 | `title` | string | The page `<h1>` and the index heading |
 | `summary` | string | Shown in the index, and used as the meta and social card description |
 | `repo` | URL | "View the source on GitHub" |
-| `stack` | string[] | Shown as a comma-separated italic line |
-| `status` | enum | `active`, `paused`, `experiment` or `done` |
+| `stack` | string[] | Shown as [pills](site-shell.md#pills); on the project page each one links to its official site. A new name needs an entry in [stackLinks.ts](../src/lib/stackLinks.ts), or the build fails. Keep it on one line: the spec reads it with a regex |
+| `status` | enum | `active`, `paused`, `experiment` or `done`. Shown as a pill on the home page |
 | `image` | image, optional | A path relative to the `.md` file. `image()` makes Astro import and process it |
 | `imageAlt` | string, optional | **Required whenever `image` is set**, enforced by a `.refine()` on the schema |
 | `order` | number | Sort order on the home page, default 100 |
@@ -88,6 +89,17 @@ The write-up, in Markdown. Use ## for sections: the page title is the only h1.
 | `demo` | enum, optional | A live demo shown in place of the screenshot on the project page. Only `cycle-timer` so far, see [Live demos](#live-demos) |
 
 The first project by `order` is the lead, with a bigger title and summary.
+
+### Statuses
+
+| Status | Meaning |
+| --- | --- |
+| `active` | I'm working on it now. |
+| `paused` | It works as far as it goes. I stopped for now and may come back. |
+| `experiment` | A small project built to learn or try one thing, not meant to become a finished product. |
+| `done` | Finished: it does what I set out to do, and I'm not adding to it. |
+
+When a page's `## Status` section names its status, it uses the same word as the pill, so the two never disagree.
 
 ## Screenshots
 
@@ -159,7 +171,7 @@ The date picker works differently:
 `/resume/` is an HTML page, not a PDF: screen readers, search engines and AI tools read HTML well and PDFs poorly.
 
 - **The body** is [resume.md](../src/content/resume.md), plain Markdown. It isn't a collection (there's only one), so [resume.astro](../src/pages/resume.astro) imports it directly.
-- **The heading block** (title, tagline, location, LinkedIn) is in resume.astro.
+- **The heading block** (photo, name, job title, tagline, location, LinkedIn) is in resume.astro. The `<h1>` is the owner's name, the way a résumé opens; the browser tab still says "Resume." The photo is [headshot.png](../src/assets/headshot.png), a round crop beside the name, the place a reader expects one. Its alt text is empty because the name right beside it already says who it is.
 - **No phone, street address or email** on the page. The header and footer still link email, like every page.
 - **Shows up in** the header nav, the sitemap and `/llms.txt`.
 

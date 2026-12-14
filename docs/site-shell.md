@@ -7,6 +7,7 @@ Everything around a page's content: the `<head>`, header, footer, light/dark the
 - [Where it lives](#where-it-lives)
 - [Design tokens](#design-tokens)
     - [Units](#units)
+- [Pills](#pills)
 - [Theme](#theme)
     - [No flash on load](#no-flash-on-load)
 - [Header and footer](#header-and-footer)
@@ -60,6 +61,26 @@ The CSS uses px, em and rem together on purpose. Each unit has one job:
 **Media queries use `rem`, too.** Inside a media query, `rem` means the browser's default font size, not the page's. So a breakpoint like `48rem` moves when a reader enlarges their text, and they get the narrow layout sooner instead of a squeezed wide one.
 
 **Mobile first.** The base styles are the phone layout. Wider layouts are added with `min-width` queries. The breakpoints (30, 40, 48 and 56rem) are where each piece of content stops fitting, not device widths, so each one sits next to the component it changes.
+
+## Pills
+
+A project's status and stack show as rounded tags, so a reader can scan them at a glance. They're styled in [global.css](../src/styles/global.css) and use the `--pill-*` tokens.
+
+| Pill | Where | Dark (background / text) | Light (background / text) |
+| --- | --- | --- | --- |
+| Active | Home | `#5a3559` / `#f6c3d2` | `#f5d0dc` / `#6b2142` |
+| Done | Home | `#2f3b3a` / `#c9e6dc` | `#cfe8de` / `#1f4a3f` |
+| Experiment | Home | `#463e26` / `#ead9a6` | `#ede0b6` / `#594612` |
+| Paused | Home | outline in `--muted` | outline in `--muted` |
+| Stack | Home (plain), project page (links) | `#2a2748` / `#d9d4e8` | `#dcd8e9` / `#2a2748` |
+| Stack, hover | Project page | `#3a355f`, rose underline | `#cdc6e0`, rose underline |
+
+- **Status is plain text, never a link.** Each one has its own background, and every pair passes 4.5:1 (lowest: dark Paused 6.9:1, dark Active 6.5:1).
+- **Paused is hollow.** The word carries the meaning, and the shape is a second cue beside color, since the tints mostly differ in hue.
+- **Stack links only on project pages.** On the home page they'd add about 40 tab stops across the projects. The links come from [stackLinks.ts](../src/lib/stackLinks.ts).
+- **28px tall at least,** above the 24px target size WCAG 2.5.8 asks for.
+- **Less padding on top than below.** Piazzolla's ascent is tall, so letters sit low in a box with even padding.
+- **A transparent 1px border** keeps each pill's outline in Windows forced-colors mode, where backgrounds are dropped.
 
 ## Theme
 
@@ -134,7 +155,7 @@ The caret blinks three times, about 3 seconds, and then is removed. WCAG 2.2.2 r
 - **Tokens only.** No raw colors outside `global.css`.
 - **Each unit has one job.** rem for size and space, em for things tied to their own text, px for hairlines. See [Units](#units).
 - **Mobile first.** Write the phone layout first, then add `min-width` queries in rem.
-- **Serif only.** Piazzolla everywhere, no monospace, no pill-shaped tags.
+- **Serif only.** Piazzolla everywhere, no monospace. The one tag style is the [pills](#pills).
 - **No inline `style=""` attributes.** The CSP would block them, and the [CSP check](security.md#the-csp-check) fails the build if one appears.
 - **External links get `rel`** from [externalLinks.ts](../src/lib/externalLinks.ts). See [security.md](security.md#external-links).
 

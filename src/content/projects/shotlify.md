@@ -3,13 +3,13 @@ title: Shotlify
 summary: Pause your videos on the moments you want and turn them into a slideshow. Built with Next.js and React, and redesigned to work for everyone.
 repo: https://github.com/ClarkGH/shotlify
 stack: [Next.js, React, TypeScript, Tailwind CSS, Vitest, Playwright, axe]
-status: active
+status: paused
 image: ../../assets/projects/shotlify.png
 imageAlt: "The redesigned workspace: a Mars rover video paused on a rocky landscape, a Capture this frame button, a list of uploaded videos with Remove links, and six numbered frames with arrow buttons to reorder them, above a Create slideshow button."
 beforeImage: ../../assets/projects/shotlify-2023.png
 beforeImageAlt: "The 2023 landing page: the Shotlify name in a red-to-blue gradient, links to Home, Videos and Images, and a welcome message."
 beforeCaption: "Before: the 2023 version."
-order: 4
+order: 5
 ---
 
 Drop in one or more videos, pause on the moment you want, and capture it as a still. Your own photos can go in alongside the captures, and the set will become a slideshow with transitions, with music coming back soon. Think wedding videos, without paying someone to cut one together.
@@ -23,7 +23,7 @@ Try it at [slideshow-sigma.vercel.app](https://slideshow-sigma.vercel.app/).
 
 ## Status
 
-Active. Capturing and ordering frames work on the live site. Create slideshow is connected to [Images to Slideshow](/projects/images-to-slideshow/) and works end to end locally: the finished video comes back to watch and download. On the live site the button stays off until when or if the render service is hosted.
+Paused. Capturing and ordering frames work on the live site. Create slideshow works end to end locally with [Images to Slideshow](/projects/images-to-slideshow/), but the button stays off on the live site because the render service isn't hosted.
 
 ## What changed
 

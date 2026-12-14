@@ -1,5 +1,7 @@
 ---
 // The resume page. The body is Markdown (src/content/resume.md); see docs/content.md#the-resume.
+import { Image } from 'astro:assets';
+import headshot from '../assets/headshot.png';
 import Base from '../layouts/Base.astro';
 import { PROFILE_REL } from '../lib/externalLinks';
 import { OWNER } from '../lib/site';
@@ -10,8 +12,13 @@ const linkedinLabel = OWNER.linkedin.replace(/^https:\/\/www\./, '').replace(/\/
 
 <Base title="Resume" description="Clark Hinchcliff's resume: senior frontend engineer, with work history, skills and education.">
   <article>
-    <h1>Resume</h1>
-    <p class="role">{OWNER.jobTitle}</p>
+    <div class="intro">
+      <Image class="photo" src={headshot} alt="" widths={[96, 144, 288]} sizes="(min-width: 40rem) 9rem, 6rem" loading="eager" />
+      <div>
+        <h1>{OWNER.name}</h1>
+        <p class="role">{OWNER.jobTitle}</p>
+      </div>
+    </div>
     <p class="tagline">Building Reusable Design Systems That Accelerate Development and Ensure Consistency</p>
     <p class="where">
       Louisville, KY area. <a href={OWNER.linkedin} rel={PROFILE_REL}>{linkedinLabel}</a>
@@ -24,6 +31,27 @@ const linkedinLabel = OWNER.linkedin.replace(/^https:\/\/www\./, '').replace(/\/
   article {
     max-width: 42rem;
     padding-top: 1.5rem;
+  }
+  .intro {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .photo {
+    flex: none;
+    width: 6rem;
+    height: 6rem;
+    border-radius: 50%;
+    background: var(--well);
+  }
+  @media (min-width: 40rem) {
+    .intro {
+      gap: 1.75rem;
+    }
+    .photo {
+      width: 9rem;
+      height: 9rem;
+    }
   }
   h1 {
     font-size: clamp(2.6rem, 7vw, 3.75rem);
@@ -38,7 +66,7 @@ const linkedinLabel = OWNER.linkedin.replace(/^https:\/\/www\./, '').replace(/\/
   }
   .tagline {
     font-style: italic;
-    margin: 0.25rem 0 0;
+    margin: 1rem 0 0;
   }
   .where {
     color: var(--muted);

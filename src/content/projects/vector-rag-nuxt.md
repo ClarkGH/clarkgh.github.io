@@ -6,7 +6,7 @@ stack: [Nuxt, TypeScript, MongoDB Vector Search, OpenAI API, MCP]
 status: done
 image: ../../assets/projects/vector-rag-nuxt.png
 imageAlt: "The search page at phone width: a search for \"small honda hatchback\", an AI summary saying all 5 results fit, and the top result, the Honda Fit marked \"Strong match\", with a blue edge and an AI pick note explaining why it fits."
-order: 3
+order: 4
 ---
 
 Describe a car in plain words, like "small electric car" or "2018 accord," and it finds the closest real models in government data. I built it to learn retrieval-augmented generation (RAG) end to end: getting the data, searching it, measuring whether a change actually helped, and letting an AI answer without making things up.

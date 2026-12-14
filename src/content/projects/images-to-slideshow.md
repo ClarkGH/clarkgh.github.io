@@ -3,10 +3,10 @@ title: Images to Slideshow
 summary: The service that turns still images into a video slideshow with crossfades, for Shotlify. A TypeScript and Node.js API built on FFmpeg.
 repo: https://github.com/ClarkGH/node_images_to_slideshow
 stack: [TypeScript, Node.js, Express, FFmpeg, Docker, zod]
-status: active
+status: paused
 image: ../../assets/projects/images-to-slideshow.png
 imageAlt: "Terminal output from one run: the server starts, FFmpeg builds slideshow.mp4, and the temporary files are deleted after the response is sent."
-order: 6
+order: 7
 ---
 
 The other half of [Shotlify](/projects/shotlify/). Shotlify captures the frames in the browser, and this service turns them into a video.
@@ -19,7 +19,7 @@ The screenshot is a real run: two frames in, one slideshow out, and the cleanup 
 
 ## Status
 
-Active. It works end to end with Shotlify locally: Create slideshow uploads the frames, and the finished video comes back to watch and download. It now has its own FFmpeg pipeline in place of videoshow. Next, music comes back.
+Paused. It works end to end with Shotlify locally: Create slideshow uploads the frames, and the finished video comes back to watch and download. It now has its own FFmpeg pipeline in place of videoshow.
 
 ## Technical details
 

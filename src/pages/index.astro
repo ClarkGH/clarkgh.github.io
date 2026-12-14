@@ -64,11 +64,15 @@ const headline = 'I like knowing how things work, down to the matrix math.';
               <h3>
                 <a href={`/projects/${p.id}/`}>{p.data.title}</a>
               </h3>
-              <p class="status">{statusLabel[p.data.status]}</p>
+              <p class="status">
+                <span class:list={['pill', `pill-${p.data.status}`]}>{statusLabel[p.data.status]}</span>
+              </p>
             </div>
             <div class="text">
               <p class="summary">{p.data.summary}</p>
-              <p class="stack">{p.data.stack.join(', ')}</p>
+              <ul class="stack" aria-label="Built with">
+                {p.data.stack.map((name) => <li class="pill pill-stack">{name}</li>)}
+              </ul>
             </div>
             <a class="thumb" href={`/projects/${p.id}/`} tabindex="-1" aria-hidden="true">
               {p.data.image ? (
@@ -281,10 +285,8 @@ const headline = 'I like knowing how things work, down to the matrix math.';
     color: var(--wire);
   }
   .status {
-    margin: 0.35rem 0 0;
-    font-style: italic;
-    color: var(--muted);
-    font-size: 1rem;
+    margin: 0.5rem 0 0;
+    line-height: 1;
   }
   .summary {
     margin: 0 0 0.6rem;

@@ -20,7 +20,7 @@ Read the relevant doc before touching a system. Don't restate docs here or in co
 - **CSP:** no `'unsafe-inline'` or `'unsafe-eval'`, no `style=""` attributes, no new inline scripts outside `src/lib/themeInit.ts`, no new origins.
 - **External template links** use `EXTERNAL_REL` or `PROFILE_REL` from `src/lib/externalLinks.ts`.
 - **Screenshots** need `imageAlt` (the schema enforces it).
-- **Serif only** (Piazzolla). No monospace, no pill tags. Colors come from tokens in `global.css`.
+- **Serif only** (Piazzolla). No monospace. The only tags are the status and stack pills (docs/site-shell.md#pills). Colors come from tokens in `global.css`.
 - **American English** in code, comments, docs and copy.
 - **Copy is Clark's voice:** humble and plain, no boasting.
 - **HTML compressor gotcha:** keep a word and the link after it on the same line, or the space disappears.

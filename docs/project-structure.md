@@ -24,11 +24,13 @@ src/
 │   │   ├── OFL.txt                # the fonts' license (SIL Open Font License), kept with them
 │   │   ├── Piazzolla-Italic-Variable.ttf
 │   │   └── Piazzolla-Variable.ttf
+│   ├── headshot.png               # Clark's photo on the resume page
 │   └── projects/                  # screenshots; Astro resizes them and serves WebP
 │       ├── cycle-timer-2015.png   # the 2015 version, shown as "Before" for comparison
 │       ├── cycle-timer.png
 │       ├── date-picker.png
 │       ├── images-to-slideshow.png
+│       ├── recall-match.png
 │       ├── shotlify-2023.png      # the 2023 version, shown as "Before" for comparison
 │       ├── shotlify.png
 │       ├── smackhem.png
@@ -45,6 +47,7 @@ src/
 │       ├── cycle-timer.md
 │       ├── date-picker.md
 │       ├── images-to-slideshow.md
+│       ├── recall-match.md
 │       ├── shotlify.md
 │       ├── smackhem.md
 │       ├── springvue.md
@@ -62,6 +65,8 @@ src/
 │   ├── site.ts                    # owner, profiles, skills, status labels: shared by the <head>, JSON-LD and llms.txt
 │   ├── socialCard.spec.ts
 │   ├── socialCard.ts              # the social card as data: tagline, alt text, colors, the solid as SVG
+│   ├── stackLinks.spec.ts
+│   ├── stackLinks.ts              # official site for each stack name, linked from project pages
 │   ├── structuredData.spec.ts
 │   ├── structuredData.ts          # schema.org JSON-LD for the home page (Person) and project pages (SoftwareSourceCode)
 │   ├── technicalDetails.spec.ts
