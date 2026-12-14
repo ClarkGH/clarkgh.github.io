@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Wireframe from '../components/Wireframe.astro';
 import { Image } from 'astro:assets';
-import { STATUS_LABEL as statusLabel } from '../lib/site';
+import { SITE_DESCRIPTION, STATUS_LABEL as statusLabel } from '../lib/site';
 import { homeJsonLd } from '../lib/structuredData';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
@@ -13,7 +13,7 @@ const headline = 'I like knowing how things work, down to the matrix math.';
 
 <Base
   title="Home"
-  description="Clark Hinchcliff is a frontend engineer focused on consistent user experiences, accessible web components, a WebGL 2 engine, and AI semantic search."
+  description={SITE_DESCRIPTION}
   jsonLd={homeJsonLd(Astro.site!)}
 >
   <section class="hero">

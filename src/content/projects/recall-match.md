@@ -1,6 +1,6 @@
 ---
 title: Recall Match
-summary: Describe a car problem or enter a part number, and it finds the matching NHTSA safety recalls. Built with Nuxt, MongoDB Vector Search and MCP.
+summary: Finds the U.S. safety recalls that match a part number or a car problem in plain words. Nuxt, MongoDB Vector Search and MCP, with its accuracy measured.
 repo: https://github.com/ClarkGH/recall-match
 stack: [Nuxt, TypeScript, MongoDB Vector Search, OpenAI API, MCP]
 status: active
