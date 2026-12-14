@@ -105,7 +105,7 @@ When a page's `## Status` section names its status, it uses the same word as the
 
 Screenshots live in `src/assets/` (not `public/`), so Astro can process them. At build time each one becomes:
 
-- **On the home page:** WebP at 240 and 480px wide, with `sizes` matching the thumbnail's CSS width (7.5rem on phones, 15rem from 48rem up). They're `loading="lazy"`.
+- **On the home page:** WebP at 240 and 480px wide, with `sizes` matching the thumbnail's CSS width (7.5rem on phones and tablets, 15rem from 64rem up). They're `loading="lazy"`.
 - **On the project page:** WebP at 480, 840 and 1280px, loaded eagerly with `fetchpriority="high"`, because the screenshot is often the largest thing on screen (the LCP element).
 - **As the social card:** a JPEG up to 1200px wide, since not every link unfurler reads WebP. See [performance-seo.md](performance-seo.md#social-cards).
 

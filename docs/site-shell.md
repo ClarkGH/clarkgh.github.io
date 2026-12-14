@@ -60,7 +60,7 @@ The CSS uses px, em and rem together on purpose. Each unit has one job:
 
 **Media queries use `rem`, too.** Inside a media query, `rem` means the browser's default font size, not the page's. So a breakpoint like `48rem` moves when a reader enlarges their text, and they get the narrow layout sooner instead of a squeezed wide one.
 
-**Mobile first.** The base styles are the phone layout. Wider layouts are added with `min-width` queries. The breakpoints (30, 40, 48 and 56rem) are where each piece of content stops fitting, not device widths, so each one sits next to the component it changes.
+**Mobile first.** The base styles are the phone layout. Wider layouts are added with `min-width` queries. The breakpoints (30, 40, 56 and 64rem, among others) are where each piece of content stops fitting, not device widths, so each one sits next to the component it changes.
 
 ## Pills
 

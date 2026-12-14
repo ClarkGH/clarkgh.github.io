@@ -80,7 +80,7 @@ const headline = 'I like knowing how things work, down to the matrix math.';
                   src={p.data.image}
                   alt=""
                   widths={[240, 480]}
-                  sizes="(min-width: 48rem) 15rem, 7.5rem"
+                  sizes="(min-width: 64rem) 15rem, 7.5rem"
                   loading="lazy"
                   decoding="async"
                 />
@@ -295,9 +295,10 @@ const headline = 'I like knowing how things work, down to the matrix math.';
   .stack {
     margin: 0;
   }
-  @media (min-width: 48rem) {
+  /* 18rem fits the longest title, "Images to Slideshow", on one line; below 64rem the summary would get too narrow. */
+  @media (min-width: 64rem) {
     .entry {
-      grid-template-columns: 13rem minmax(0, 1fr) 15rem;
+      grid-template-columns: 18rem minmax(0, 1fr) 15rem;
       grid-template-areas: 'head text thumb';
       gap: 0.5rem 2.5rem;
     }
