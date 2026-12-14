@@ -21,7 +21,7 @@ Senior Software Engineer (Front End), 2023 - 2026
 
 Maintained front-end applications, established UI standards, oversaw technical quality, and collaborated with product, design, and engineering teams to support scalable digital commerce platforms and business objectives.
 
-- Rebuilt Picksy's acquisition page under tight deadline, increasing sign-ups by 15% within first week of A/B testing.
+- Rebuilt Picksy's acquisition page under tight deadline.
 - Developed interactive, CMS-driven commerce pages deployed across 5+ brands for major promotional campaigns, including Prime Day, contributing to program that generated tens of millions in revenue.
 - Optimized Core Web Vitals by isolating A/B-test code from default bundles and controlling cumulative layout shift (CLS) and bundle size, validating performance through Lighthouse and Elasticsearch monitoring while maintaining WCAG accessibility standards and structured-data SEO (schema.org) across all deliverables.
 - Architected and implemented Redis-backed polling in Java and JavaScript for Picksy's image search, integrating Vue front end with backend image-processing service, presenting solution and technical design to engineering peers.
