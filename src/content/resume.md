@@ -26,6 +26,13 @@ Maintained front-end applications, established UI standards, oversaw technical q
 - Optimized Core Web Vitals by isolating A/B-test code from default bundles and controlling cumulative layout shift (CLS) and bundle size, validating performance through Lighthouse and Elasticsearch monitoring while maintaining WCAG accessibility standards and structured-data SEO (schema.org) across all deliverables.
 - Architected and implemented Redis-backed polling in Java and JavaScript for Picksy's image search, integrating Vue front end with backend image-processing service, presenting solution and technical design to engineering peers.
 
+#### Team and results
+
+- **Team:** 8 to 40+ engineers depending on the project, the largest for Picksy's launch. I worked across designers, product managers, QA and engineers on other brand and platform teams.
+- **Scale:** a network of 40+ brands reaching about 175 million people a month, including People, People en Español, Real Simple, Brides and Martha Stewart.
+- **My part:** I pushed to ship Picksy's alpha and beta before locking in strict standards, so the business saw value sooner. The standards came after.
+- **Shipped:** everything I built went live: banners, cross-brand marketing pages, and SEO and schema.org work. No change shipped if it hurt Performance/Accessibility.
+
 ### Flywheel Software, Remote
 
 Front End Engineer, 2022
@@ -34,6 +41,12 @@ Contributed to enterprise software development through front-end and back-end te
 
 - Ramped up on TypeScript rapidly and developed native web components using Lit and Shadow DOM for enterprise application serving NASCAR and MLB.
 - Developed major front-end SQL model-query feature and supporting Ruby on Rails endpoints, expanding enterprise application functionality, and enabling more efficient data access.
+
+#### Team and results
+
+- **Team:** four: a principal frontend engineer, two backend engineers, and me.
+- **My part:** I built the features the principal frontend engineer scoped.
+- **Shipped:** many of the app's frontend data features. The company is now called GrowthLoop.
 
 ### Keap, Chandler, AZ
 
@@ -45,11 +58,18 @@ Guided front-end platform strategy, defined technical architecture, and coordina
 - Contributed to design and development of public and internal forms capabilities, enabling customers to create custom forms and fields, publish forms, and collect client data.
 - Owned multiple application features, code repositories, and microservices across diverse technology stacks, including Vue, Java/Spring, Polymer, and TypeScript, demonstrating cross-platform technical versatility.
 
+#### Team and results
+
+- **Team:** 5 to 8 engineers for two years, then two of us.
+- **My part:** composable Vue components built from higher-order components: buttons that plug into modals and the like, combined like Lego instead of one-off builds.
+- **Adoption:** every frontend repo at Keap (now Thryv) was moving to them before I left.
+- **Shipped:** Smartforms, customizable marketing forms for entrepreneurs. Then I moved to the design system team.
+
 ## Additional Relevant Experience
 
 - American Express, Front End Engineer (Contract)
 - Healthline Media, San Francisco, CA, Front End Engineer
-- John McNeil Studios, Berkeley, CA, Full-Stack Developer
+- John McNeil Studios, Berkeley, CA, Full-Stack Developer (React and Vue)
 - Learntech Labs, San Francisco, CA, Web Development Instructor (Contract)
 - Visible Hand, Denver, CO, Full Stack Engineer
 

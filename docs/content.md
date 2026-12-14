@@ -172,6 +172,7 @@ The date picker works differently:
 
 - **The body** is [resume.md](../src/content/resume.md), plain Markdown. It isn't a collection (there's only one), so [resume.astro](../src/pages/resume.astro) imports it directly.
 - **The heading block** (photo, name, job title, tagline, location, LinkedIn) is in resume.astro. The `<h1>` is the owner's name, the way a résumé opens; the browser tab still says "Resume." The photo is [headshot.png](../src/assets/headshot.png), a round crop beside the name, the place a reader expects one. Its alt text is empty because the name right beside it already says who it is.
+- **Team and results drawers.** A `#### Team and results` heading under a role, followed by a short list, becomes a closed drawer ([resumeDrawers.ts](../src/lib/resumeDrawers.ts), with a spec). It's the same native `<details>` as [Technical details](#technical-details), so opening one never counts toward CLS. The spec allows at most one drawer per role and four bullets in each, so the page stays low-noise: depth for the recruiters who want it, closed for the ones who don't.
 - **No phone, street address or email** on the page. The header and footer still link email, like every page.
 - **Shows up in** the header nav, the sitemap and `/llms.txt`.
 

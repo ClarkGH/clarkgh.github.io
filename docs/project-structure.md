@@ -62,6 +62,8 @@ src/
 │   ├── externalLinks.ts           # rel values for links that leave the site
 │   ├── llmsTxt.spec.ts
 │   ├── llmsTxt.ts                 # /llms.txt as Markdown, built from the project collection
+│   ├── resumeDrawers.spec.ts
+│   ├── resumeDrawers.ts           # wraps each role's "Team and results" section in the resume in a closed drawer
 │   ├── site.ts                    # owner, profiles, skills, status labels: shared by the <head>, JSON-LD and llms.txt
 │   ├── socialCard.spec.ts
 │   ├── socialCard.ts              # the social card as data: tagline, alt text, colors, the solid as SVG

@@ -27,7 +27,7 @@ export function buildLlmsTxt(projects: readonly ProjectEntry[], site: URL): stri
     '',
     `> ${SITE_DESCRIPTION}`,
     '',
-    `${OWNER.name} is a ${OWNER.jobTitle.toLowerCase()}. Each project page below covers what was built, how it was checked, and where it stands.`,
+    `Job title: ${OWNER.jobTitle}. Each project page below covers what was built, how it was checked, and where it stands.`,
     '',
     '## Projects',
     '',
