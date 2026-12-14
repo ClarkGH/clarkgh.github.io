@@ -61,8 +61,8 @@ Guided front-end platform strategy, defined technical architecture, and coordina
 #### Team and results
 
 - **Team:** 5 to 8 engineers for two years, then two of us.
-- **My part:** composable Vue components built from higher-order components: buttons that plug into modals and the like, combined like Lego instead of one-off builds.
-- **Adoption:** every frontend repo at Keap (now Thryv) was moving to them before I left.
+- **My part:** with the frontend architect, I co-led breaking our do-everything components into small composable Vue pieces, so a modal reused the shared button and dropdown instead of carrying its own. Mostly by pushing for it until people got tired of hearing about it.
+- **Adoption:** we moved the org over a piece at a time, and every frontend repo at Keap (now Thryv) was moving to them before I left.
 - **Shipped:** Smartforms, customizable marketing forms for entrepreneurs. Then I moved to the design system team.
 
 ## Additional Relevant Experience
