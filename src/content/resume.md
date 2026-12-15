@@ -55,7 +55,7 @@ Front End Platform Engineer, 2019 - 2022
 
 Helped guide front-end platform strategy, drove adoption of a shared design system, and coordinated application development across engineering teams to support product functionality, system reliability, and long-term scalability.
 
-- Drove adoption of Keap's composable Vue design system, designed by the frontend architect, to replace do-everything components. Every frontend repo was moving to it before I left.
+- Built many of the shared components in Keap's composable Vue design system, designed by the frontend architect, and drove its adoption across teams to replace do-everything components. Every frontend repo was moving to it before I left.
 - Contributed to design and development of public and internal forms capabilities, enabling customers to create custom forms and fields, publish forms, and collect client data.
 - Owned multiple application features, code repositories, and microservices across diverse technology stacks, including Vue, Java/Spring, Polymer, and TypeScript, demonstrating cross-platform technical versatility.
 
