@@ -25,6 +25,7 @@ Maintained front-end applications, helped set UI standards with the team, kept t
 - Developed interactive, CMS-driven commerce pages deployed across 5+ brands for major promotional campaigns, including Prime Day, contributing to program that generated tens of millions in revenue.
 - Optimized Core Web Vitals by isolating A/B-test code from default bundles and controlling cumulative layout shift (CLS) and bundle size, validating performance through Lighthouse and Elasticsearch monitoring while maintaining WCAG accessibility standards and structured-data SEO (schema.org) across my deliverables.
 - Architected and implemented Redis-backed polling in Java and JavaScript for Picksy's image search, integrating Vue front end with backend image-processing service, presenting solution and technical design to engineering peers.
+- Planned for failure: polling slowed over time, stopped in hidden tabs, and fell back to the backend service at a slower rate if Redis was down. People saw partial results as they came in, and a clear error with a retry if the search failed.
 
 #### Team and results
 
@@ -52,9 +53,9 @@ Contributed to enterprise software development through front-end and back-end te
 
 Front End Platform Engineer, 2019 - 2022
 
-Guided front-end platform strategy, defined technical architecture, and coordinated application development across engineering teams to support product functionality, system reliability, and long-term scalability.
+Helped guide front-end platform strategy, drove adoption of a shared design system, and coordinated application development across engineering teams to support product functionality, system reliability, and long-term scalability.
 
-- Co-led Keap's move from do-everything components to a composable Vue design system with the frontend architect. Every frontend repo was moving to it before I left.
+- Drove adoption of Keap's composable Vue design system, designed by the frontend architect, to replace do-everything components. Every frontend repo was moving to it before I left.
 - Contributed to design and development of public and internal forms capabilities, enabling customers to create custom forms and fields, publish forms, and collect client data.
 - Owned multiple application features, code repositories, and microservices across diverse technology stacks, including Vue, Java/Spring, Polymer, and TypeScript, demonstrating cross-platform technical versatility.
 
@@ -62,7 +63,7 @@ Guided front-end platform strategy, defined technical architecture, and coordina
 
 - **Team:** 5 to 8 engineers for two years, then two of us.
 - **My part:** I helped break the old components into small shared pieces, so a modal reused the shared button and dropdown instead of carrying its own.
-- **Adoption:** we moved the org over a piece at a time. Keap is now part of Thryv.
+- **Adoption:** we moved the org over a piece at a time, as part of regular feature work. Keap is now part of Thryv.
 - **Shipped:** Smartforms, customizable marketing forms for entrepreneurs. Then I moved to the design system team.
 
 ## Additional Relevant Experience

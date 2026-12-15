@@ -236,26 +236,28 @@ Lighthouse needs Chrome. Either:
 
 ### Last run
 
-2026-11-28, mobile preset, against the local preview, after the copy pass. Every page was run.
+2026-12-15, mobile preset, Lighthouse 13.8.0, one run per page against the local preview. Every page was run.
 
-| Page | Performance | Accessibility | Best Practices | SEO | Agentic Browsing | CLS | LCP |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `/` | 100 | 100 | 100 | 100 | 100 | 0 | 0.6 s |
-| `/projects/date-picker/` | 100 | 100 | 100 | 100 | 100 | 0 | 1.4 s |
-| `/projects/smackhem/` | 99 | 100 | 100 | 100 | 100 | 0 | 1.5 s |
-| `/projects/vector-rag-nuxt/` | 100 | 100 | 100 | 100 | 100 | 0 | 1.5 s |
-| `/projects/springvue/` | 100 | 100 | 100 | 100 | 100 | 0.015 | 1.4 s |
-| `/projects/shotlify/` | 100 | 100 | 100 | 100 | 100 | 0 | 1.6 s |
-| `/projects/images-to-slideshow/` | 100 | 100 | 100 | 100 | 100 | 0 | 1.5 s |
-| `/projects/cycle-timer/` (added later that day, with `/` re-run: unchanged) | 100 | 100 | 100 | 100 | 100 | 0.001 | 0.6 s |
+| Page | Performance | Accessibility | Best Practices | SEO | Agentic Browsing | CLS | LCP | Blocking time |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `/` | 100 | 100 | 100 | 100 | 100 | 0 | 0.6 s | 0 ms |
+| `/resume/` | 100 | 100 | 100 | 100 | 100 | 0 | 0.6 s | 0 ms |
+| `/projects/date-picker/` | 100 | 100 | 100 | 100 | 100 | 0 | 0.6 s | 0 ms |
+| `/projects/smackhem/` | 99 | 100 | 100 | 100 | 100 | 0 | 0.9 s | 100 ms |
+| `/projects/recall-match/` | 99 | 100 | 100 | 100 | 100 | 0 | 1.1 s | 110 ms |
+| `/projects/vector-rag-nuxt/` | 99 | 100 | 100 | 100 | 100 | 0 | 1.1 s | 100 ms |
+| `/projects/cycle-timer/` | 99 | 100 | 100 | 100 | 100 | 0.001 | 0.6 s | 140 ms |
+| `/projects/shotlify/` | 100 | 100 | 100 | 100 | 100 | 0 | 1.1 s | 0 ms |
+| `/projects/springvue/` | 100 | 100 | 100 | 100 | 100 | 0 | 0.8 s | 50 ms |
+| `/projects/images-to-slideshow/` | 100 | 100 | 100 | 100 | 100 | 0 | 1.1 s | 60 ms |
 
 Agentic Browsing counts a missing `/llms.txt` or ARD manifest as "not applicable" once Lighthouse can fetch them. The site now has an `/llms.txt` anyway ([why](#llmstxt)).
 
-Blocking time was 0–102 ms on every page. Things to know when reading the numbers:
+Things to know when reading the numbers:
 
-- **The SpringVue shift** is the font swap, see "What's left" under [Fallback fonts](#fallback-fonts).
+- **SpringVue can show a small shift** (0.015 on 2026-11-28, 0 this time). It's the font swap, see "What's left" under [Fallback fonts](#fallback-fonts).
 - **An earlier SEO 92 came from the CSP.** Lighthouse's `robots-txt` audit fetches `/robots.txt` from inside the page, and `connect-src 'none'` blocked it. On 2026-11-13 it became `connect-src 'self'` ([why](security.md#the-directives)), which lets the audit run.
-- **Home page blocking time (0 today, 100–240 ms on 2026-11-12) is the wireframe's WebGL setup**: a couple of 100–150 ms tasks at startup. The headless shell draws WebGL in software, under a 4× CPU slowdown, so this overstates a phone with a GPU. The idle spin isn't the cause: with reduced motion forced on (no loop), blocking time was the same or higher. Its main-thread work comes in small frames that don't block.
+- **Home page blocking time (0 ms this time, 100–240 ms on 2026-11-12) is the wireframe's WebGL setup**: a couple of 100–150 ms tasks at startup. The headless shell draws WebGL in software, under a 4× CPU slowdown, so this overstates a phone with a GPU. The idle spin isn't the cause: with reduced motion forced on (no loop), blocking time was the same or higher. Its main-thread work comes in small frames that don't block.
 
 ## Not built yet
 
