@@ -23,7 +23,7 @@ Maintained front-end applications, helped set UI standards with the team, kept t
 
 - Rebuilt Picksy's acquisition page under tight deadline.
 - Developed interactive, CMS-driven commerce pages deployed across 5+ brands for major promotional campaigns, including Prime Day, contributing to program that generated tens of millions in revenue.
-- Optimized Core Web Vitals by isolating A/B-test code from default bundles and controlling cumulative layout shift (CLS) and bundle size, validating performance through Lighthouse and Elasticsearch monitoring while maintaining WCAG accessibility standards and structured-data SEO (schema.org) across all deliverables.
+- Optimized Core Web Vitals by isolating A/B-test code from default bundles and controlling cumulative layout shift (CLS) and bundle size, validating performance through Lighthouse and Elasticsearch monitoring while maintaining WCAG accessibility standards and structured-data SEO (schema.org) across my deliverables.
 - Architected and implemented Redis-backed polling in Java and JavaScript for Picksy's image search, integrating Vue front end with backend image-processing service, presenting solution and technical design to engineering peers.
 
 #### Team and results
@@ -31,7 +31,7 @@ Maintained front-end applications, helped set UI standards with the team, kept t
 - **Team:** 8 to 40+ engineers depending on the project, the largest for Picksy's launch. I worked across designers, product managers, QA and engineers on other brand and platform teams.
 - **Scale:** a network of 40+ brands reaching about 175 million people a month, including People, People en Español, Real Simple, Brides and Martha Stewart.
 - **My part:** we set standards together in team meetings, and I made sure other ideas got a fair hearing before we picked one. On Picksy, I pushed to ship the alpha and beta before locking in strict standards, so the business saw value sooner.
-- **Shipped:** everything I built went live: banners, cross-brand marketing pages, and SEO and schema.org work. No change shipped if it hurt Performance/Accessibility.
+- **Shipped:** everything I built went live: banners, cross-brand marketing pages, and SEO and schema.org work. I raised accessibility problems with the team, even when we were rushing.
 
 ### Flywheel Software, Remote
 
