@@ -19,7 +19,7 @@ I have over a decade of frontend-specialization. Known for designing, planning, 
 
 Senior Software Engineer (Front End), 2023 - 2026
 
-Maintained front-end applications, established UI standards, oversaw technical quality, and collaborated with product, design, and engineering teams to support scalable digital commerce platforms and business objectives.
+Maintained front-end applications, helped set UI standards with the team, kept technical quality up, and collaborated with product, design, and engineering teams to support scalable digital commerce platforms and business objectives.
 
 - Rebuilt Picksy's acquisition page under tight deadline.
 - Developed interactive, CMS-driven commerce pages deployed across 5+ brands for major promotional campaigns, including Prime Day, contributing to program that generated tens of millions in revenue.
@@ -30,7 +30,7 @@ Maintained front-end applications, established UI standards, oversaw technical q
 
 - **Team:** 8 to 40+ engineers depending on the project, the largest for Picksy's launch. I worked across designers, product managers, QA and engineers on other brand and platform teams.
 - **Scale:** a network of 40+ brands reaching about 175 million people a month, including People, People en Español, Real Simple, Brides and Martha Stewart.
-- **My part:** I pushed to ship Picksy's alpha and beta before locking in strict standards, so the business saw value sooner. The standards came after.
+- **My part:** we set standards together in team meetings, and I made sure other ideas got a fair hearing before we picked one. On Picksy, I pushed to ship the alpha and beta before locking in strict standards, so the business saw value sooner.
 - **Shipped:** everything I built went live: banners, cross-brand marketing pages, and SEO and schema.org work. No change shipped if it hurt Performance/Accessibility.
 
 ### Flywheel Software, Remote
@@ -54,15 +54,15 @@ Front End Platform Engineer, 2019 - 2022
 
 Guided front-end platform strategy, defined technical architecture, and coordinated application development across engineering teams to support product functionality, system reliability, and long-term scalability.
 
-- Developed library of reusable, composable components for Keap's design system in partnership with front-end architect, advancing platform consistency and scalability.
+- Co-led Keap's move from do-everything components to a composable Vue design system with the frontend architect. Every frontend repo was moving to it before I left.
 - Contributed to design and development of public and internal forms capabilities, enabling customers to create custom forms and fields, publish forms, and collect client data.
 - Owned multiple application features, code repositories, and microservices across diverse technology stacks, including Vue, Java/Spring, Polymer, and TypeScript, demonstrating cross-platform technical versatility.
 
 #### Team and results
 
 - **Team:** 5 to 8 engineers for two years, then two of us.
-- **My part:** with the frontend architect, I co-led breaking our do-everything components into small composable Vue pieces, so a modal reused the shared button and dropdown instead of carrying its own. Mostly by pushing for it until people got tired of hearing about it.
-- **Adoption:** we moved the org over a piece at a time, and every frontend repo at Keap (now Thryv) was moving to them before I left.
+- **My part:** I helped break the old components into small shared pieces, so a modal reused the shared button and dropdown instead of carrying its own.
+- **Adoption:** we moved the org over a piece at a time. Keap is now part of Thryv.
 - **Shipped:** Smartforms, customizable marketing forms for entrepreneurs. Then I moved to the design system team.
 
 ## Additional Relevant Experience

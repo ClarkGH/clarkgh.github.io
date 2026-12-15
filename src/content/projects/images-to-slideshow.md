@@ -6,7 +6,7 @@ stack: [TypeScript, Node.js, Express, FFmpeg, Docker, zod]
 status: paused
 image: ../../assets/projects/images-to-slideshow.png
 imageAlt: "Terminal output from one run: the server starts, FFmpeg builds slideshow.mp4, and the temporary files are deleted after the response is sent."
-order: 7
+order: 8
 ---
 
 The other half of [Shotlify](/projects/shotlify/). Shotlify captures the frames in the browser, and this service turns them into a video.

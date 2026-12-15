@@ -20,6 +20,14 @@ A consistent date picker that looks and works the same in every browser, unlike 
 
 Done for now. It works well with the Orca screen reader on Linux, though NVDA and VoiceOver are still untested, and the typed format is US-only (MM/DD/YYYY) regardless of locale. There's a minor UI "feature" where cells will expand in height, can you reproduce it?
 
+## Trade-offs
+
+- **It replaces something browsers give you for free.** The built-in date input needs no JavaScript, and phones open their own picker for it. This one looks and works the same everywhere, but it's more to download and more for me to maintain. If the built-in one is good enough for your form, use it.
+- **One typed format.** 04/03/2023 is April 3 in the US and March 4 in much of the world, so the picker doesn't guess. It only reads MM/DD/YYYY. Month and weekday names can be translated, but the typed format can't change yet.
+- **Page styles can't reach inside.** As a web component, it won't break when a site's CSS changes. The catch is that you can only restyle the parts I chose to expose.
+
+The [full list of decisions](https://github.com/ClarkGH/date-picker/blob/main/docs/date-picker.md#decisions) is in the repo, with the why for each.
+
 ## Technical details
 
 - **Keyboard support** following the WAI-ARIA date picker pattern: arrow keys, Page Up and Page Down, Home and End, and Escape, with focus going back where it came from.

@@ -9,7 +9,7 @@ imageAlt: "The timer running at 1 hour, 4 minutes and 42 seconds: a blue seconds
 beforeImage: ../../assets/projects/cycle-timer-2015.png
 beforeImageAlt: "The 2015 Tron Timer: its name in outlined blue letters on a black page, a 30 inside a blue ring and a white ring, and three unlabeled controls under it: a power symbol, a play triangle, and a plus over a minus."
 beforeCaption: "Before: the 2015 version."
-order: 8
+order: 5
 demo: cycle-timer
 ---
 

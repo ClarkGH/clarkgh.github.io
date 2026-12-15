@@ -1,6 +1,6 @@
 ---
 title: Smackhem
-summary: "A 3D game engine for the browser, built to learn how games work under the hood: TypeScript and WebGL 2, day/night lighting, every commit benchmarked."
+summary: "A 3D game engine for the browser: TypeScript and WebGL 2, day/night lighting, every commit benchmarked."
 repo: https://github.com/ClarkGH/smackhem
 stack: [TypeScript, WebGL 2.0, Vite, Vitest]
 status: active
@@ -9,7 +9,7 @@ imageAlt: "The engine running in the browser: flat-shaded towers, cubes, pyramid
 order: 2
 ---
 
-A game engine for the browser. I wrote the renderer and the math myself, because learning how they work is the point.
+A game engine for the browser. I wrote the renderer and the math myself.
 
 - Explore a 3D world in the browser. The sun and moon move through a day/night cycle, and the map loads in pieces as you walk.
 - Small and quick to load. I measured the size and load time of all of its roughly 300 commits, so I can tell when a change makes it slower.
@@ -18,6 +18,13 @@ A game engine for the browser. I wrote the renderer and the math myself, because
 ## Status
 
 Active. Exploring, lighting, sound and a first battle system all work in the browser. Next up are 2D scenes you can step into, and in the long run a version that runs outside the browser.
+
+## Trade-offs
+
+- **I wrote the engine instead of using one.** An existing engine would have put a game on screen much sooner. I'd have learned less, and learning is the point.
+- **The game code never touches the browser.** Even drawing a cube goes through an interface, which is more code than calling WebGL directly. In return, moving to desktop should mean replacing the platform pieces, not rewriting the game. I haven't proven that with a real port yet. The [portability rules](https://github.com/ClarkGH/smackhem/blob/main/docs/portability-rules.md) are in the repo.
+- **The map never makes you wait.** It loads while you walk, with no loading screen, so if you outrun it you can briefly see an empty patch.
+- **Visited places stay in memory.** Walking back is instant, but memory grows as you explore. That's fine for today's small map. A bigger one needs a limit, and [what that would cost](https://github.com/ClarkGH/smackhem/blob/main/docs/systems.md) is already written down.
 
 ## Technical details
 

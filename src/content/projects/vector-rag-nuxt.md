@@ -1,6 +1,6 @@
 ---
 title: VectorRAGNuxt
-summary: Describe a car in plain words and it finds the closest real models. Built to learn RAG, with MongoDB vector search, checked AI answers and an MCP server.
+summary: Describe a car in plain words and it finds the closest real models. RAG end to end, with MongoDB vector search, checked AI answers and an MCP server.
 repo: https://github.com/ClarkGH/VectorRAGNuxt
 stack: [Nuxt, TypeScript, MongoDB Vector Search, OpenAI API, MCP]
 status: done
@@ -9,7 +9,7 @@ imageAlt: "The search page at phone width: a search for \"small honda hatchback\
 order: 4
 ---
 
-Describe a car in plain words, like "small electric car" or "2018 accord," and it finds the closest real models in government data. I built it to learn retrieval-augmented generation (RAG) end to end: getting the data, searching it, measuring whether a change actually helped, and letting an AI answer without making things up.
+Describe a car in plain words, like "small electric car" or "2018 accord," and it finds the closest real models in government data. It's retrieval-augmented generation (RAG) end to end: getting the data, searching it, measuring whether a change actually helped, and letting an AI answer without making things up.
 
 - Search by meaning, not exact words. "Small electric car" finds small electric cars, even when no car's name says so.
 - AI picks you can trust. The AI explains which results fit and why, and code checks every answer before you see it, so it can't name a car the search didn't find.
