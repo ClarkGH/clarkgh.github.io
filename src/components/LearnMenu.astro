@@ -11,6 +11,7 @@ const sections = [
       ['Immersive Math', 'https://immersivemath.com/', 'A linear algebra textbook with interactive figures.'],
       ['Game Programming Patterns', 'https://gameprogrammingpatterns.com/', 'Robert Nystrom on game loops, components and more. Free online.'],
       ['Eloquent JavaScript', 'https://eloquentjavascript.net/', 'The language, properly, by Marijn Haverbeke. Free online.'],
+      ["You Don't Know JS Yet", 'https://github.com/getify/You-Dont-Know-JS', 'Kyle Simpson on how JavaScript really works: scope, closures, objects and types. Free on GitHub.'],
       ['Red Blob Games', 'https://www.redblobgames.com/', 'Interactive explainers on grids, pathfinding and procedural maps.'],
       ['MDN Web Docs', 'https://developer.mozilla.org/en-US/docs/Learn_web_development', 'HTML, CSS and JavaScript from the people who document the web.'],
       ['javascript.info', 'https://javascript.info/', 'The modern JavaScript tutorial, from basics to the event loop.'],
@@ -19,6 +20,19 @@ const sections = [
       ['High Performance Browser Networking', 'https://hpbn.co/', 'Ilya Grigorik on TCP, TLS, HTTP/2 and what the browser does with them.'],
       ['Use The Index, Luke', 'https://use-the-index-luke.com/', 'SQL indexing and query performance, written for developers.'],
       ['The Twelve-Factor App', 'https://12factor.net/', 'A short checklist for building services that deploy cleanly.'],
+    ],
+  },
+  {
+    heading: 'Do',
+    items: [
+      ['Codecademy', 'https://www.codecademy.com/', 'Short coding lessons you work through in the browser. Many courses are free; the rest need a paid plan.'],
+      ['freeCodeCamp', 'https://www.freecodecamp.org/learn/', 'Hands-on courses and certifications, from HTML to back-end APIs.'],
+      ['The Odin Project', 'https://www.theodinproject.com/', 'A full web development path where you build real projects on your own machine.'],
+      ['Exercism', 'https://exercism.org/', 'Small exercises in dozens of languages, with optional feedback from mentors.'],
+      ['Frontend Mentor', 'https://www.frontendmentor.io/', 'Real designs to build in HTML, CSS and JavaScript. Many are free; some need a paid plan.'],
+      ['JavaScript30', 'https://javascript30.com/', 'Wes Bos: 30 small projects in plain JavaScript, no frameworks.'],
+      ['Flexbox Froggy', 'https://flexboxfroggy.com/', 'A game for learning CSS flexbox. CSS Grid Garden is the same idea for grid.'],
+      ['Advent of Code', 'https://adventofcode.com/', 'A new programming puzzle every day in December. Older years stay open.'],
     ],
   },
   {
@@ -53,7 +67,7 @@ const sections = [
       <h2 id="learn-title">Free places to learn</h2>
       <button class="icon-btn close" type="button">Close</button>
     </div>
-    <p class="intro">Graphics, math and the web, front and back. Everything here costs nothing to read, hear or watch.</p>
+    <p class="intro">Graphics, math and the web, front and back. Everything here is free to read, do, hear or watch, though a couple of sites also sell paid plans.</p>
     {
       sections.map(({ heading, items }) => (
         // Native <details>: keyboard, Enter/Space and the expanded state come for free, no script.
