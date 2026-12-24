@@ -20,7 +20,7 @@ Try it at [slideshow-sigma.vercel.app](https://slideshow-sigma.vercel.app/).
 - Put the frames in order by dragging them, or with arrow buttons if dragging isn't an option.
 - Add your own song, and pick how long each photo stays up and how it moves to the next one, with a preview of each transition.
 - Works with a keyboard and a screen reader, and on phone-sized screens.
-- Nothing is stored. Your videos and frames stay in your browser.
+- Nothing is kept. Your videos stay in your browser, and the frames and song sent to make the slideshow are deleted once you download it, or after a while if you don't.
 
 ## Status
 
