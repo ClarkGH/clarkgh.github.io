@@ -5,7 +5,7 @@ repo: https://github.com/ClarkGH/node_images_to_slideshow
 stack: [TypeScript, Node.js, Express, FFmpeg, Docker, zod]
 status: paused
 image: ../../assets/projects/images-to-slideshow.png
-imageAlt: "Terminal output from one run: the server starts, FFmpeg builds slideshow.mp4, and the temporary files are deleted after the response is sent."
+imageAlt: "Terminal output from one run: the server starts and renders a job of four frames, while curl uploads four Mars photos, a song and the settings, checks the job until it is done, downloads slideshow.mp4, then gets not found because the job deleted itself. ffprobe shows a 1280 by 720 H.264 video with AAC audio, 16 seconds long."
 order: 8
 ---
 
@@ -15,7 +15,7 @@ The other half of [Shotlify](/projects/shotlify/). Shotlify captures the frames 
 - Careful with what it's sent. Every upload is checked before anything renders it, and anything that isn't a real picture is turned away.
 - Leaves nothing behind. Frames and videos are deleted once you download them, or after a while if nobody does.
 
-The screenshot is a real run: two frames in, one slideshow out, and the cleanup after.
+The screenshot is a real run: four frames and a song in, one slideshow out, and the cleanup after.
 
 ## Status
 
